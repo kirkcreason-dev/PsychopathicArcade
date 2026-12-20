@@ -1,0 +1,54 @@
+{
+  "generator": "Built-in image generation",
+  "marquee": "Use case: illustration-story. Create the actual finished professional key art masthead for a rock festival arcade, single extra wide horizontal landscape panoramic aspect 3:1 or wider. Hand-pulled 1990s underground screenprint horror circus concert poster, very bold graphic illustrative shadows, intricate crosshatching, jagged scratchboard ink, halftone, grungy edges, hot saturated blood-red color with inky black and aged warm ivory highlights. A perfectly centered, very legible two-line custom painted title that says exactly \"PSYCHOPATHIC\" in bone white across the first line, \"ARCADE\" dramatically larger in hot vermilion-red on the second line. Massive all caps, custom energetic chunky brush ink comic horror lettering with distressed slashes, thick black extruded outlines, raw splattery brush tips and expressive upward tilt. Logo is exactly in the central 46% of the banner width with black behind, both lines together occupy middle 65 percent of height. On the left quarter, one huge original sinister carnival clown with pale ivory grunge face paint, oversized jagged toothy grin, black pointed harlequin eye paint and big wild red hair, partially cropped, looking towards the center, leaning in at a low angle with dramatic red rim light. Right quarter shows a large rickety Ferris wheel, red and black striped big top circus tents, midway lights and triangular pennants in a fiery scarlet red sky, rising smoke and bats. The scene spans the full width and has a richly detailed silhouette of carnival tents beneath title. Let the very top and bottom edges break apart to near pitch-black in grungy dry brush texture. Keep logo unobstructed, focal face left and ferris wheel right. Overall aesthetic iconic intense rebellious midnight wicked clown arcade gig flyer. NO other text, absolutely no other letters or logos, no UI or borders, no watermarks, no mockup, no photo, no gore, no licensed characters.",
+  "covers": {
+    "common": "Create a SINGLE 2-by-2 sprite sheet of four exceptional fully illustrated horizontal ARCADE GAME TITLE CARDS. Overall canvas is landscape 3:2, exactly FOUR separate EQUAL SIZED RECTANGULAR panels in a perfect flush 2x2 grid split exactly at x=50% and y=50%. Each landscape panel fills its entire quadrant with art to its edges. Absolutely NO gutters or borders or outside margin. None of the images should run into adjacent panels. Each depicts a different piece of original 1980s-1990s American arcade cabinet marquee key art, bold graphic hand-inked underground comic illustration, black shadows and vibrant spot colors, dynamic extreme action angles, screen print halftone grain and distressed ink, atmospheric lights. Classic wicked carnival flavor. No photography or game screenshots. One large, complete, clearly legible custom title logo in the LOWER THIRD in EACH quadrant. Center the title in its rectangle so it has roomy left, right AND bottom safety margins; nothing can be clipped. Make titles big, iconic, varied and loud like a hand-painted arcade cabinet artist, thick ink outlines and dark drop shadows. Each quadrant's subject centered just above its title. No small text, no UI, no extra letters, no captions, no watermarks, no brand marks or recognizable characters. Each title must be spelled exactly.",
+    "sheets": [
+      {
+        "posters": [
+          "riot",
+          "rumble",
+          "claw",
+          "pool"
+        ],
+        "prompt": "TOP LEFT: \"ROAD RIOT\" in white and scarlet slashing paint. Original grinning biker in a leather jacket with black and white devil clown face paint and spiked orange hair hunched over a roaring motorcycle charging toward the viewer with a big glowing white headlight against a blazing orange-red inferno, chain sweeping through the background, chrome. TOP RIGHT: \"JCW RUMBLE\" in bone white and acid green muscular block letters. Two muscular adult pro wrestlers facing off tightly, screaming at each other in profile. Left is a heavyset buzzcut clown wrestler with black and white theatrical face paint, right a wild purple and gold lucha mask. Purple arena spotlights and ropes. BOTTOM LEFT: \"CARNIVAL CLAW\" in yellow golden old-timey fairground lettering with red sides. Shiny three-pronged metal arcade prize claw dangling from top center holding a championship wrestling belt with golden skull centerpiece, glittering crimson, pink and turquoise carnival lights. BOTTOM RIGHT: \"JUGGALO POOL\" in ivory and pale teal beveled vintage sports lettering. Low close action view on pool table with gleaming black 8 ball in center and red and yellow balls ricocheting, streaks of green light, deep emerald turquoise green felt and cue stick entering from upper left, electric teal sparks."
+      },
+      {
+        "posters": [
+          "ladder",
+          "shooter",
+          "racing",
+          "chicken"
+        ],
+        "prompt": "TOP LEFT: \"LADDER WARS\" in huge metallic golden sports lettering. A towering silver A-frame ladder rising dramatically up through the ropes in a pro wrestling ring to a suspended championship belt under sizzling golden arena spotlights with roaring red crowd in silhouette, low angle. TOP RIGHT: \"CARNIVAL CROSSFIRE\" in off-white and red carnival lettering. A wide smiling fierce carnival jester face as a painted shooting gallery bullseye with a red white spiral target below him framed in criss-crossing red and gold sparks, bright cyan blue neon midway at night. BOTTOM LEFT: \"ROAD TO THE SHOW\" in cream white and golden yellow speed lettering. A fast red go-kart driven by original boisterous adult with theatrical black & white face paint and windblown red braids racing around a bend beside a rival on a minibike, checkered flag and sunset highway with purple pink sky. BOTTOM RIGHT: \"CHICKEN HUNTIN’\" in slime lime-green jagged bold comic brush type. A wild-eyed furious white rooster with black harlequin eye make-up, a huge red comb and wings fanned out flying right at us in an explosion of white feathers against a spooky green moon and dark barn."
+      },
+      {
+        "posters": [
+          "pinball",
+          "camper",
+          "poker",
+          "hockey"
+        ],
+        "prompt": "TOP LEFT: \"DARK CARNIVAL PINBALL\" in hot pink and ivory, PINBALL bigger. A huge reflective chrome pinball ricocheting between electrified bright fuchsia and purple bumpers and flippers on a crazy tilted playfield, lightning sparks, night time. TOP RIGHT: \"GATHERING CAMPER\" in bright yellow-green horror letters. Back of a scruffy camper wearing a black tank top and a backpack running away from the viewer toward striped festival tents on a forest road at midnight, luminous big cream moon and silo pine trees against deep blue indigo sky, tent lights, blue flames. BOTTOM LEFT: \"BIG MONEY RUSTLAS POKER\" with RUSTLAS in large distressed western style gold and POKER in smaller ivory. Original western outlaw clown gambler with white and black face paint in a black cowboy hat fanning poker cards, poker chips flying, sunset orange ochre old west saloon. BOTTOM RIGHT: \"JUGGALO AIR HOCKEY\" in icy blue beveled sports lettering. Macro detail of a red air hockey striker smashing a black puck off a blue glowing air hockey table, big blue and white electric sparks spraying. No ice hockey athletes, sticks or skates."
+      },
+      {
+        "posters": [
+          "ttt",
+          "chess",
+          "checkers",
+          "faygo"
+        ],
+        "prompt": "TOP LEFT: \"TIC TAC SLAM\" in red and ivory sporty distressed logo. A masked wrestler in a flaming red lucha mask flying towards us in the wrestling ring mid elbow drop, an X and O painted behind him, bright red and yellow speed lines. TOP RIGHT: \"JUGGALO CHESS\" in ornate cream and gold sharp gothic lettering. A huge beautifully detailed dark horse knight chess piece faces a crowned white chess king on a checkerboard against regal indigo and plum storm clouds with lightning. BOTTOM LEFT: \"JUGGALO CHECKERS\" in green and ivory retro athletic lettering. A towering stack of chunky black and lime green checker discs with flaming skull engravings on top, other checkers flying above a black and green checkerboard. Acid-green flame and black backdrop. BOTTOM RIGHT: \"JOKER CARD FOUR\" in ivory golden hand-lettering over a row of four round coins with a grinning two-horned red and black harlequin face, a blue vertical four-in-a-row game board and red and yellow tokens, flyaway golden stars and a deep sky blue background."
+      },
+      {
+        "posters": [
+          "bj",
+          "memory",
+          "solitaire",
+          "j31"
+        ],
+        "prompt": "TOP LEFT: \"BLACKJACK 21\" in big gold and ivory glittering old Vegas title. Crisp white ace of spades and a painted jack of hearts, poker chips and dice flying against deep ruby-red velvet and sparks. TOP RIGHT: \"JOKER CARD MEMORY\" in sky blue and ivory ornate funfair font. Two identical illustrated purple grinning jester playing cards standing side-by-side, behind them a magical nocturnal starry deep cobalt blue moonlit sky and blue fire tracers. BOTTOM LEFT: \"DARK CARNIVAL SOLITAIRE\" in gold and ivory gilded western carnival font with SOLITAIRE biggest. Sweeping arc of many cream face-up playing cards and red and black suits above emerald green felt, glowing gothic green circus tent in distance. BOTTOM RIGHT: \"JUGGALO 31\" in ivory and fiery orange enormous numeral lettering. A snarling original wicked circus clown trickster with pale makeup dark black pointed eyes and a red mohawk in a crimson velvet jacket, palm outstretched showing three playing cards to the viewer against purple red and pink sparks and smoke."
+      }
+    ]
+  }
+}

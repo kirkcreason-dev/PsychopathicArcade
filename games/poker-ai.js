@@ -22,6 +22,11 @@ const POKER_AI=(()=>{
     const noise=(random(rng)-.5)*(level==='easy'?.24:level==='hard'?.035:.09),assessment=Math.max(0,Math.min(1,strength+noise));
     const potOdds=legal.callAmount/(view.pot+legal.callAmount||1),willingness=level==='easy'?.09:level==='hard'?.015:.04;
     if(legal.toCall>0&&assessment+willingness<potOdds+.025)return{type:'fold'};
+    // A strong short stack commits decisively instead of making tiny raises
+    // that leave an automatic all-in next street. No private opponent data.
+    const stack=view.players[view.seat].stack,effective=Math.min(stack,view.players[1-view.seat].stack+legal.callAmount);
+    const short=effective<=view.bigBlind*5,strongCommit=assessment>.68&&effective<=Math.max(view.bigBlind*2,view.pot*.75);
+    if(legal.canAllIn&&legal.maxRaiseTo>view.currentBet&&(strongCommit||short&&assessment>.59))return{type:'allin'};
     const bluff=random(rng)<(level==='easy'?.035:level==='hard'?.075:.055),value=assessment>.68||assessment>.55&&random(rng)<.32;
     if(legal.canRaise&&(value||bluff)){
       const fraction=assessment>.8?.9:assessment>.65?.7:.5,increment=Math.max(view.lastRaise,Math.round((view.pot+legal.callAmount)*fraction));

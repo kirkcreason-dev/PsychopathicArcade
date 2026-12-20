@@ -4,6 +4,60 @@ Twenty browser games with carnival artwork, synthesized audio, CPU opponents,
 local multiplayer, and fifteen online modes. Open `public/game.html` directly for
 local play, or serve the Vite build. No backend is needed for solo/local games.
 
+## Game Room
+
+Search with `/`, use the arrows to move between posters and press Enter to play.
+Random picks from the visible games. Hearts save favorites on this device, and
+Recent lists games in the order you last played them. Online filters the library
+to the fifteen games that support a connection.
+
+### What to try
+
+| Game | Gameplay |
+| --- | --- |
+| Road to the Show | Pick Gate Rush and weave through six gates in each of the three stages. The openings narrow as you approach the arena. |
+| Road Riot | Start a block within 180 ms before a hit to parry. Strike back within 1.1 seconds for a quicker counter. |
+| JCW Rumble | Time a fresh guard just before a strike to stagger the attacker, then follow up at the ropes. |
+| Ladder Wars | Cancel an early strike into a guard. A well-timed guard creates an opening to get back to the ladder. |
+| Juggalo Pool | Tap the fine-aim controls for a tiny adjustment or hold to sweep the cue into position. |
+| Big Money Rustlas Poker | See what a call costs and what you can raise to. CPU rivals adjust their bets for short stacks. |
+| Carnival Claw | Tap Correct once during the drop to bring the claw closer to the prize. Grab when the needle hits green. |
+| Carnival Crossfire | Hold fire and sweep between targets. Every shot still costs ammo and needs time to cycle. |
+| Chicken Huntin’ | Hold Focus or Shift to slow the birds for up to three seconds. Release to recharge. The round clock keeps running. |
+| Gathering Camper | Slide out of a jump or queue another jump just before landing. |
+| Pinball | Nudge with N or the on-screen button to rescue a loose ball. Use up to three nudges per serve. |
+| Air Hockey | Steer with the arrows or WASD as well as touch or mouse. |
+| Tic Tac Slam | Ask for a winning move, a block or a safe square and decide where to play. |
+| Chess | Select a piece in the planner and play one of its legal moves. |
+| Checkers | Highlight a legal route, including jumps, before moving. |
+| Joker Card Four | Look for a winning drop or an immediate threat in a playable column. |
+| Memory | Dim matched cards and move keyboard focus to the next face-down card. |
+| Blackjack | Check a suggested play based on your hand and the dealer’s visible card. |
+| Dark Carnival Solitaire | See why a move works and choose whether to play it. |
+| Juggalo 31 | Compare discards and see which suit is strongest. |
+
+The optional guides below the boards and card tables stay out of online matches.
+Gate Rush has its own device best for completed runs. Each gate adds 100 points,
+increasing by 50 per consecutive gate up to 300. Every third consecutive gate
+restores up to 30 boost charge. A miss breaks the chain. The course stays the
+same between attempts, and Gate Rush scores stay out of regular race rankings.
+
+Both racers accept standard browser gamepads. Center the controls, use the left
+stick or D-pad to choose a rider and steer, and press the bottom face button
+to start or boost. Brake with the left trigger or right face button. Start pauses
+or resumes. In Road Riot, use the bumpers to strike and the right trigger or left
+face button to block. Turbo still gives 25% extra speed for three seconds.
+
+### Editing the Game Room
+
+Run `node scripts/sync-midway.mjs` after changing the library, action or table
+layers in `games/midway*.js` and `games/midway*.css`, or the art and fonts in
+`assets/midway/`. The script embeds everything in `public/game.html`. Artwork
+prompts and font licenses are stored with the assets. The two `upgrade-action`
+scripts apply the corresponding changes to the six inline game engines in order,
+presentation first and gameplay second. `npm run check:game` checks the embedded
+copies and integration points.
+
 ## Run and check
 
 Requires Node.js 22.12+ (or Node.js 24) and npm.
@@ -107,7 +161,7 @@ race destination, not an advertised event date.
 Auto-accelerate, steer, brake into bends, draft behind rivals and spend boost
 on open straights. Tickets, boost and repair pickups share the road with cones,
 barriers and tires. Five CPU rivals compete in solo play; online rooms support
-two to eight friends. Completed solo race scores can enter device and shared
+two to eight friends. Completed solo Convoy scores can enter device and shared
 website rankings. No host-site achievements or badges are added.
 
 Tap BOOST, Space or Shift for a three-second burst at 25% extra speed. Each

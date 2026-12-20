@@ -20,6 +20,10 @@ const POKER=(()=>{
     U.recorded=true;if(s.matchWinner!==0)return;
     U.wins++;U.best=Math.max(U.best,1000+Math.max(0,60-s.handNo)*10);store.set('wins',U.wins);store.set('best',U.best);Sound.play('fanfare',.3);
   }
+  function betSize(kind,s=current(),l=R.legal(s,seat())){
+    const desired=kind==='min'?l.minRaiseTo:kind==='all'?l.maxRaiseTo:s.currentBet+Math.max(s.bigBlind,Math.round((s.pot+l.callAmount)*(kind==='half'?.5:1)));
+    return Math.max(l.minRaiseTo,Math.min(l.maxRaiseTo,desired));
+  }
   function render(){
     if(!$('Screen'))return;const s=current(),own=seat(),opp=1-own,m=mode(),playing=m==='playing',can=humanTurn(),legal=R.legal(s,own);
     const highlights=s.result?.kind==='showdown'?s.result.winners.flatMap(i=>s.result.hands[i]?.best5||[]):[];
@@ -47,6 +51,10 @@ const POKER=(()=>{
     $('RaiseAmount').min=min;$('RaiseAmount').max=max;$('RaiseAmount').value=raiseTo;$('RaiseAmount').disabled=!can||!legal.canRaise;
     text('RaiseValue',raiseTo.toLocaleString());text('RaiseBtn','RAISE TO '+raiseTo);
     for(const id of ['MinBtn','HalfPotBtn','PotBtn','AllInPreset'])$(id).disabled=!can||!legal.canRaise;
+    for(const [id,kind,label]of[['MinBtn','min','MIN'],['HalfPotBtn','half','½ POT'],['PotBtn','pot','POT'],['AllInPreset','all','ALL IN']]){const amount=betSize(kind,s,legal);text(id,playing&&legal.canRaise?label+' · '+amount:label);$(id).title='Set total bet to '+amount+' chips';}
+    const committed=s.players[own].bet||0,odds=legal.callAmount?Math.ceil(legal.callAmount/(s.pot+legal.callAmount)*100):0;
+    text('Decision',can?(legal.canCheck?'Check free':('Call '+legal.callAmount+' · pot odds '+odds+'%'))+(legal.canRaise?' · raise adds '+Math.max(0,raiseTo-committed):''):'“Raise to” is your total bet for this round.');
+
     if(['hand-over','over','disconnected'].includes(m)){
       const winner=s.matchWinner??s.result?.handWinner;
       text('ResultTitle',m==='disconnected'?'TABLE CLOSED':m==='over'?(winner===own?'YOU OWN THE SALOON':'YOUR RIVAL OWNS THE SALOON'):winner===null?'SPLIT POT':winner===own?'YOU TAKE THE POT':playerName(opp)+' TAKES THE POT');
@@ -249,7 +257,7 @@ const POKER=(()=>{
     $('FoldBtn').onclick=()=>act({type:'fold'});$('CallBtn').onclick=()=>act({type:R.legal(current(),seat()).canCheck?'check':'call'});
     $('RaiseBtn').onclick=()=>act({type:'raise',amount:raiseTo});$('AllInBtn').onclick=()=>act({type:'allin'});
     $('RaiseAmount').oninput=()=>{raiseTo=Number($('RaiseAmount').value);render();};
-    const preset=kind=>{const s=current(),l=R.legal(s,seat());raiseTo=kind==='min'?l.minRaiseTo:kind==='all'?l.maxRaiseTo:s.currentBet+Math.max(s.bigBlind,Math.round((s.pot+l.toCall)*(kind==='half'?.5:1)));render();};
+    const preset=kind=>{if(!humanTurn())return;const s=current(),l=R.legal(s,seat());if(!l.canRaise)return;raiseTo=betSize(kind,s,l);render();};
     $('MinBtn').onclick=()=>preset('min');$('HalfPotBtn').onclick=()=>preset('half');$('PotBtn').onclick=()=>preset('pot');$('AllInPreset').onclick=()=>preset('all');
     $('PauseBtn').onclick=()=>pause();$('ResumeBtn').onclick=()=>pause(false);$('HomeBtn').onclick=()=>showScreen('menu');$('SoundBtn').onclick=toggleSound;
     $('SaveBtn').onclick=()=>{const s=current();if(U.playMode!=='cpu'||U.ended||s.matchWinner!==0||U.saved)return;U.saved=true;LB.check('poker',1000+Math.max(0,60-s.handNo)*10,s.handNo+' hands · CPU match');render();};

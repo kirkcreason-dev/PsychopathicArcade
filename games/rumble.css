@@ -71,3 +71,119 @@
   font-size: .875rem;
   line-height: 1.5;
 }
+
+/* Midway cabinet finish: scoped to the play screen. */
+#ruScreen { --cabinet-accent: #d6ff58; --cabinet-action: #fa5199; color: #f5f0e7; }
+#ruScreen .ru-brand { transform: none; }
+#ruScreen .ru-brand b,
+#ruScreen .ru-panel h2,
+#ruScreen .ru-guide h3 { font-family: var(--midway-display, Impact, sans-serif); color: #f5f0e7; text-shadow: none; letter-spacing: .015em; }
+#ruScreen .ru-brand small { color: var(--cabinet-accent); }
+#ruScreen .ru-machine { background: #0b0b10; border-color: #484149; border-radius: 8px; box-shadow: 0 24px 70px #0009; }
+#ruScreen .ru-hud { background: #131218; border-bottom-color: #37323c; }
+#ruScreen .ru-hud > div + div { border-left: 1px solid #38333e; }
+#ruScreen .ru-hud small { color: #bdb5c1; font-weight: 700; }
+#ruScreen .ru-hud b { color: #f7f1e8; font-family: var(--midway-display, Impact, sans-serif); font-variant-numeric: tabular-nums; }
+#ruScreen .ru-hud > div:first-child b { color: var(--cabinet-accent); }
+#ruScreen .ru-overlay { align-items: safe center; background: #07070be8; backdrop-filter: blur(5px); }
+#ruScreen .ru-panel h2 { text-transform: uppercase; }
+#ruScreen .ru-kicker { color: var(--cabinet-accent); font-weight: 800; }
+#ruScreen .ru-pick select { background: #18171f; border-color: #504554; border-radius: 4px; color: #f5f0e7; }
+#ruScreen .ru-pick label { color: #c2b7c5; }
+#ruScreen .ru-primary { background: var(--cabinet-accent); border-radius: 4px; color: #141610; box-shadow: 0 3px 0 #0009; font-family: var(--midway-display, Impact, sans-serif); }
+#ruScreen .ru-secondary { background: #17151d; border-color: #51464f; border-radius: 4px; color: #ede7dd; }
+#ruScreen .ru-controls { background: #101015; }
+#ruScreen .ru-actions button { border-radius: 5px; font-family: var(--midway-display, Impact, sans-serif); letter-spacing: .035em; }
+#ruScreen .ru-hit { background: #ed438b; color: #fff8ee; border-color: #ff9bc6; }
+#ruScreen .ru-throw { background: var(--cabinet-accent); color: #192013; border-color: #fff1ae; }
+#ruScreen .ru-actions .ru-block { background: #24202c; border-color: #65576d; color: #e8e1ee; }
+#ruScreen .ru-block[aria-pressed=true] { background: #564b69; border-color: #d8c4f1; }
+#ruScreen #ruStick { background: radial-gradient(circle, #302837 0 32%, #121117 34%); border-color: #6f5f78; box-shadow: inset 0 0 0 7px #19151e; }
+#ruScreen #ruStickNub { background: var(--cabinet-accent); box-shadow: inset 0 0 0 4px #24271c, 0 3px 8px #000a; }
+#ruScreen .ru-vitals { background: #0c0d12; color: #c2b9c8; }
+#ruScreen .ru-health-track { background: #3b2933; height: 7px; }
+#ruScreen .ru-health-track i { background: var(--cabinet-accent); }
+#ruScreen .ru-finisher { background: #15151b; border-color: #765d38; border-radius: 3px; color: #e5d2a9; }
+#ruScreen .ru-finisher.ready { border-color: #ffe5a3; color: #17140e; }
+#ruScreen #ruStatus { color: #c9becf; background: #0c0b10; }
+#ruScreen .ctl-row { background: #0c0b10; border-top-color: #3b323f; }
+#ruScreen .ru-guide > div { background: #111016; border-color: #37303c; border-radius: 5px; }
+#ruScreen .ru-guide h3 { color: var(--cabinet-accent); }
+#ruScreen .ru-guide b { color: #f0e5ec; }
+#ruScreen .ru-guide p, #ruScreen .ru-guide li { color: #bfb5c5; }
+#ruScreen .ru-final { font-family: var(--midway-display, Impact, sans-serif); color: var(--cabinet-accent); }
+#ruScreen button:focus-visible { outline: 2px solid #fff4cd; outline-offset: 3px; }
+@media (min-width: 1001px) {
+  #ruScreen .ru-hud { padding-block: 12px; }
+  #ruScreen .ru-hud b { font-size: 32px; line-height: 1.05; }
+  #ruScreen .ru-guide h3 { font-size: 25px; }
+  #ruScreen .ru-guide p, #ruScreen .ru-guide li { font-size: 13px; }
+}
+
+/* Midway cabinet finish: scoped to the play screen. */
+#ruScreen .ru-coaching { background: #1f1020; border-color: #6a3758; border-left: 3px solid #fa5199; }
+#ruScreen .ru-coaching b { color: #ff95c3; }
+#ruScreen .ru-coaching b.ready { color: #e0ff92; }
+#ruScreen .ru-actions .ru-toss-ready { background: #e2ff8b; border-color: #fff6b3; box-shadow: inset 0 0 0 2px #fff6b3; }
+
+/* Keep the live ring and both thumbs together, including short phones. */
+@media(max-width:720px), (max-width:1000px) and (max-height:600px) {
+  body.rumble-match { overflow: hidden; overscroll-behavior: none; }
+  #ruScreen.ru-match { position: fixed; inset: 0; z-index: 5; height: 100dvh; max-width: none; margin: 0; display: grid; grid-template-rows: minmax(0,1fr); overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; padding: env(safe-area-inset-top,0px) max(4px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(4px,env(safe-area-inset-left,0px)); background: #08060c; }
+  #ruScreen.ru-match .ru-heading, #ruScreen.ru-match .ru-guide { display: none; }
+  #ruScreen.ru-match .ru-layout { display: contents; }
+  #ruScreen.ru-match .ru-machine { display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: 42px minmax(220px,1fr) 40px 22px 30px 108px 24px 44px; min-height: 534px; overflow: visible; }
+  #ruScreen.ru-match .ru-stage { min-width: 0; min-height: 220px; aspect-ratio: auto; }
+  #ruScreen.ru-match .ru-stage > canvas { position: absolute; inset: 0; object-fit: contain; touch-action: pan-y; }
+  #ruScreen.ru-match .ru-hud { padding: 3px 2px; overflow: hidden; }
+  #ruScreen.ru-match .ru-hud b { font-size: 20px; line-height: 1; margin-top: 2px; }
+  #ruScreen.ru-match .ru-hud small { font-size: 8px; line-height: 12px; letter-spacing: .4px; }
+  #ruScreen.ru-match .ru-coaching { min-height: 0; padding: 5px 8px; gap: 3px; }
+  #ruScreen.ru-match .ru-coaching b { font-size: 10px; }
+  #ruScreen.ru-match .ru-coaching span { font-size: 8px; line-height: 1.25; }
+  #ruScreen.ru-match .ru-vitals { padding: 4px 8px; }
+  #ruScreen.ru-match .ru-controls { padding: 3px 8px; gap: 10px; justify-content: space-between; }
+  #ruScreen.ru-match #ruStick { width: 102px; height: 102px; }
+  #ruScreen.ru-match #ruStickNub { left: 34px; top: 34px; }
+  #ruScreen.ru-match .ru-actions { max-width: 240px; gap: 6px; }
+  #ruScreen.ru-match .ru-actions button { font-size: 15px; line-height: 1.1; }
+  #ruScreen.ru-match .ru-actions .ru-block { font-size: 12px; }
+  #ruScreen.ru-match #ruStatus { min-height: 0; padding: 4px 6px; overflow: auto; font-size: 9px; }
+  #ruScreen.ru-match .ru-overlay { align-items: safe center; }
+  #ruScreen.ru-match .ctl-row { display: grid; grid-template-columns: 1fr 32px 1fr 1.4fr 32px; gap: 4px; padding: 4px; min-width: 0; }
+  #ruScreen.ru-match .ctl-row button { font-size: 10px; line-height: 1.1; padding: 6px 2px; min-width: 0; max-width: 100%; white-space: normal; }
+  #ruScreen.ru-match .ctl-row .icon { width: 32px; height: 32px; padding: 0; }
+  #ruScreen.ru-match .ctl-row .icon img { display: block; width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; }
+}
+@media(max-width:1000px) and (max-height:600px) and (orientation:landscape) {
+  #ruScreen.ru-match .ru-machine { grid-template-columns: 120px minmax(0,1fr) 164px; grid-template-rows: 42px minmax(160px,1fr) 24px 44px; column-gap: 6px; min-height: 274px; }
+  #ruScreen.ru-match .ru-hud { grid-column: 2; grid-row: 1; }
+  #ruScreen.ru-match .ru-stage { grid-column: 2; grid-row: 2; min-height: 160px; }
+  #ruScreen.ru-match .ru-vitals { grid-column: 2; grid-row: 3; }
+  #ruScreen.ru-match .ru-finisher { grid-column: 3; grid-row: 4; align-self: center; width: calc(100% - 12px); margin: 0 6px; font-size: 9px; letter-spacing: .5px; }
+  #ruScreen.ru-match .ru-controls { display: contents; }
+  #ruScreen.ru-match #ruStick { grid-column: 1; grid-row: 2 / 5; align-self: end; justify-self: center; margin-bottom: 14px; }
+  #ruScreen.ru-match .ru-actions { grid-column: 3; grid-row: 2 / 4; align-self: end; width: 100%; padding: 0 6px 6px; gap: 6px; }
+  #ruScreen.ru-match .ru-actions button { min-height: 50px; font-size: 13px; letter-spacing: .5px; }
+  #ruScreen.ru-match .ru-actions .ru-block { min-height: 38px; font-size: 11px; }
+  #ruScreen.ru-match .ru-coaching { grid-column: 1; grid-row: 1 / 3; align-self: start; margin: 8px 5px; min-height: 80px; padding: 8px 5px; border: 1px solid #6a3758; }
+  #ruScreen.ru-match .ru-coaching span { font-size: 9px; line-height: 1.5; }
+  #ruScreen.ru-match #ruStatus { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  #ruScreen.ru-match .ctl-row { grid-column: 2; grid-row: 4; grid-template-columns: 1fr 28px 1fr 1.4fr 28px; gap: 3px; padding: 4px 0; }
+  #ruScreen.ru-match .ctl-row button { font-size: 9px; }
+  #ruScreen.ru-match .ctl-row .icon { width: 28px; height: 28px; }
+}
+@media(min-width:1001px) {
+  #ruScreen.ru-match .ru-stage { height: clamp(220px,calc(100dvh - 495px),470px); aspect-ratio: auto; }
+  #ruScreen.ru-match .ru-stage > canvas { object-fit: contain; }
+}
+
+/* The connection strip has its own space above the phone HUD. */
+body.rumble-match #netPill { top: 12px; bottom: auto; left: auto; right: 12px; max-width: 340px; border: 1px solid #819563; border-radius: 4px; padding: 5px 9px; color: #dce8c6; background: #131a18; box-shadow: 0 3px 10px #0007; font: 700 9px/1.2 Arial,sans-serif; letter-spacing: .02em; }
+body.rumble-match #netPillTxt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.rumble-match #netPill .dot { flex: none; width: 6px; height: 6px; animation: none; }
+body.rumble-match #netPill button { flex: none; color: #f4e6cc; font: 700 9px/1.2 Arial,sans-serif; letter-spacing: 0; white-space: nowrap; }
+@media(max-width:720px), (max-width:1000px) and (max-height:600px) {
+  body.rumble-match #netPill { left: max(4px,env(safe-area-inset-left)); right: max(4px,env(safe-area-inset-right)); top: max(2px,env(safe-area-inset-top)); max-width: none; height: 23px; padding: 2px 7px; gap: 6px; font-size: 8px; }
+  body.rumble-match:has(#netPill:not([hidden])) #ruScreen.ru-match { padding-top: calc(env(safe-area-inset-top,0px) + 27px); }
+}

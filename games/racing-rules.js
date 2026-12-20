@@ -47,6 +47,35 @@ const RACING_RULES = (() => {
     }
     return objects.sort((a,b)=>a.z-b.z || a.id-b.id);
   }
+  // The fixed slalom can be learned and replayed. Six gates per stage,
+  // with tighter tolerances approaching the arena. It never runs in peer races.
+  function gateCourse() {
+    const lanes = [-1,0,1,0,-1,0, 1,-1,0,-1,1,0, -1,1,0,1,-1,1];
+    const gates = lanes.map((lane,i)=>({
+      x:lane*.53,z:780+Math.floor(i/6)*5000+i%6*750,width:.34-Math.floor(i/6)*.04,
+    }));
+    return {gates,next:0,cleared:0,chain:0,longest:0,points:0};
+  }
+  function crossGate(s,r,oldX,oldZ) {
+    const run=s.rush, gate=run.gates[run.next];
+    if(!gate || r.z<gate.z || oldZ>=gate.z)return;
+    const lineX=oldX+(r.x-oldX)*(gate.z-oldZ)/(r.z-oldZ);
+    const clear=Math.abs(lineX-gate.x)<=gate.width;
+    const number=++run.next;
+    run.chain=clear ? run.chain+1 : 0;
+    run.longest=Math.max(run.chain,run.longest);
+    let points=0,charge=0;
+    if(clear){
+      run.cleared++;
+      points=100+50*Math.min(4,run.chain-1);
+      run.points+=points;
+      if(run.chain%3===0){
+        charge=Math.min(30,100-r.boost);
+        r.boost+=charge;
+      }
+    }
+    emit(s,{type:'gate',racer:r.id,object:number,clear,points,chain:run.chain,charge});
+  }
   function create(options={}) {
     const seed = finite(options.seed,1) >>> 0, online = !!options.online;
     const playerId = byId[options.playerRacer] ? options.playerRacer : roster[0].id;
@@ -61,7 +90,12 @@ const RACING_RULES = (() => {
     const remaining = roster.filter(r=>!picks.includes(r.id)).map(r=>r.id), rng=random(seed);
     for(let i=remaining.length-1;i>0;i--) { const j=Math.floor(rng()*(i+1)); [remaining[i],remaining[j]]=[remaining[j],remaining[i]]; }
     while(picks.length<6) picks.push(remaining.shift() || roster[picks.length%6].id);
+    const rush = options.gateRush && !online && humanCount===1 ? gateCourse() : null;
+    const objects=route(seed);
+    // Leave room both to line up the vehicle and to see the gate opening.
+    const course = rush ? objects.filter(o=>!rush.gates.some(g=>Math.abs(g.z-o.z)<120)) : objects;
     return {
+      ...(rush ? {rush} : {}),
       version:1,seed,phase:'countdown',countdown:3,time:0,length:LENGTH,tick:0,remainder:0,
       racers:picks.map((racerId,id)=>({id,racerId,human:id<humanCount,
         // Human seats share the same start line. The convoy is staggered ahead
@@ -70,7 +104,7 @@ const RACING_RULES = (() => {
         z:id<humanCount?0:(id-humanCount+1)*90,speed:0,boost:60,health:100,tickets:0,hits:0,
         invulnerable:0,steer:0,boosting:false,boostTime:0,boostHeld:false,drafting:false,
         drifting:false,driftCharge:0,driftDirection:0,driftTurbo:0,drifts:0,finishTime:null,dnf:false})),
-      objects:route(seed),events:[],finishOrder:[],timedOut:false
+      objects:course,events:[],finishOrder:[],timedOut:false
     };
   }
   function emit(s,event) {
@@ -272,6 +306,7 @@ const RACING_RULES = (() => {
       const travelSpeed=r.speed;
       r.z=Math.min(s.length,r.z+travelSpeed*FIXED_DT);
       collideObjects(s,r,oldX,oldZ);
+      if(s.rush && r.id===0)crossGate(s,r,oldX,oldZ);
       if(Math.abs(r.x)>ROAD_EDGE || r.hits!==oldHits) {cancelDrift(r,true);bankCharge=0;}
       // Only award after the swept collision and road checks. Releasing on
       // the impact/finish step cannot sneak a free turbo through cancellation.

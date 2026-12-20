@@ -42,3 +42,59 @@ body.racing-match:has(#netPill:not([hidden])) #rcScreen{padding-top:29px;height:
 #rcScreen .rc-hud-bottom .rc-boost-stat{min-width:116px}#rcScreen .rc-boost-stat.turbo-active strong{font-size:16px;white-space:nowrap;color:#edffb2}#rcScreen .rc-boost.turbo-active{border-color:#edffb2;background:linear-gradient(#88a938,#4c6922);box-shadow:0 3px 0 #080d10,inset 0 0 0 1px #e8ffc34d}#rcBoostBtnLabel{white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:900px){#rcScreen .rc-hud-bottom .rc-boost-stat{min-width:0;flex:1.6}#rcScreen .rc-boost-stat.turbo-active strong{font-size:12px}}
 @media(max-width:900px) and (orientation:landscape){#rcScreen.rc-match .rc-hud-bottom{grid-template-columns:100px 70px 1fr 62px 62px}}
+
+/* Midway cabinet finish: scoped to the play screen. */
+#rcScreen { --rc-cream: #f5f0df; --rc-green: #d4fa67; }
+#rcScreen .rc-machine { border-color: #4c5b55; border-radius: 7px; background: #090e11; box-shadow: 0 25px 70px #000a; }
+#rcScreen .rc-panel { background: #0e191e; border-color: #617760; border-radius: 6px; box-shadow: 0 20px 55px #000b; }
+#rcScreen .rc-overlay { background: #060b10e8; }
+#rcScreen .rc-panel h2, #rcScreen .rc-heading > b { font-family: var(--midway-display, Impact, sans-serif); color: #f6f1df; letter-spacing: .02em; }
+#rcScreen .rc-eyebrow { color: #d4fa67; }
+#rcScreen .rc-racer { background: radial-gradient(ellipse at 50% 25%, #253630, #111a1c 75%); border-color: #415448; border-radius: 5px; }
+#rcScreen .rc-racer.selected, #rcScreen .rc-racer[aria-pressed=true] { background: radial-gradient(ellipse at 50% 25%, #34462b, #152117 75%); }
+#rcScreen .rc-racer strong { color: #f4efdb; }
+#rcScreen .rc-racer small { color: #b5c5bc; }
+#rcScreen .rc-modes { background: #070e12; border-color: #435c54; border-radius: 4px; }
+#rcScreen .rc-modes button { border-radius: 3px; }
+#rcScreen .rc-modes button[aria-pressed=true] { background: #c9ee70; color: #17220b; border-color: #e0ffab; }
+#rcScreen .rc-primary { background: #d4fa67; color: #17210b; border-color: #ecffb2; border-radius: 4px; box-shadow: 0 3px 0 #3e4e22; }
+#rcScreen .rc-secondary, #rcScreen .rc-music-picker select { background: #152128; color: #e1e6df; border-color: #4b635c; border-radius: 4px; }
+#rcScreen .rc-position, #rcScreen .rc-speed, #rcScreen .rc-route { background: #070e15ed; border-color: #78857380; border-radius: 4px; box-shadow: 0 3px 10px #0007; backdrop-filter: none; }
+#rcScreen .rc-position > strong, #rcScreen .rc-speed > strong { font-family: var(--midway-display, Impact, sans-serif); font-variant-numeric: tabular-nums; }
+#rcScreen .rc-position { border-left: 3px solid #d4fa67; }
+#rcScreen .rc-position > strong { color: #d4fa67; }
+#rcScreen .rc-speed > strong { color: #fff3da; }
+#rcScreen .rc-route > span { color: #ead39b; }
+#rcScreen .rc-hud-bottom { background: #081018ed; border-color: #77887466; backdrop-filter: none; }
+#rcScreen .rc-hud-bottom strong { font-variant-numeric: tabular-nums; color: #f2efdf; }
+#rcScreen .rc-boost-stat strong { color: #d4fa67; }
+#rcScreen .rc-ticket-stat strong { color: #f5cf7e; }
+#rcScreen .rc-drift-instrument { background: #08151bed; border-color: #6caaa899; border-radius: 4px; }
+#rcScreen .rc-drift-instrument > strong { color: #b9f6ef; }
+#rcScreen .rc-controls { background: #0d151a; border-top: 1px solid #354d45; }
+#rcScreen .rc-drive-button { background: #1b2a31; border-color: #647c76; border-radius: 5px; box-shadow: 0 3px 0 #02070b; }
+#rcScreen .rc-brake { background: #482133; border-color: #bd6b8a; }
+#rcScreen .rc-boost { background: #c7ee66; border-color: #eaffb1; color: #19270a; }
+#rcScreen .rc-boost.turbo-active { background: #e0ff83; box-shadow: inset 0 0 0 2px #f6ffce, 0 3px 0 #02070b; }
+#rcScreen .rc-status { background: #080e13; border-color: #324b41; color: #d6e1d3; }
+#rcScreen .rc-footer { background: #080e13; border-color: #324b41; }
+#rcScreen .rc-placements li { background: #081217; border-color: #3e564d; color: #e0e8df; border-radius: 3px; }
+#rcScreen .rc-placements li:first-child { color: #f9df98; border-color: #baa36a; }
+
+#rcScreen .rc-modes {grid-template-columns:repeat(3,minmax(0,1fr))}
+#rcScreen .rc-modes button{padding-inline:2px;letter-spacing:.02em}
+#rcScreen #rcRushBtn[aria-pressed=true]{background:#82ede2;border-color:#bafcf6}
+#rcScreen .rc-gate-hud {
+  position:absolute;right:18px;top:94px;display:grid;gap:4px;padding:8px 10px;
+  border:1px solid #64ecdfaa;border-radius:5px;background:#071b20e8;
+  text-align:right;color:#fff1d1;font:800 11px/1.12 Arial,sans-serif;
+}
+#rcScreen .rc-gate-hud strong {color:#86fff4;font:700 19px/1 var(--midway-label)}
+#rcScreen .rc-gate-hud[hidden]{display:none}
+@media(max-width:900px){
+  #rcScreen .rc-gate-hud{top:76px;right:8px;font-size:9px;padding:5px 7px}
+  #rcScreen .rc-gate-hud strong{font-size:13px}
+}
+@media(max-height:390px) and (orientation:landscape){
+  #rcScreen .rc-gate-hud{top:66px}
+}
