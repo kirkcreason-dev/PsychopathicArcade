@@ -45,6 +45,8 @@ test('all 20 games have their own reachable trophy and correctly named board', a
 });
 
 test('all 20 games save independently and persist, without extending the website badge bridge', async ({ page }) => {
+  // This single test opens, saves and closes 20 dialogs before reloading the entire arcade.
+  test.setTimeout(60000);
   const frame = await embedded(page);
   for (let i = 0; i < games.length; i++) {
     const game = games[i], score = 100 + i;
