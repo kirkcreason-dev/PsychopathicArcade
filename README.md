@@ -1,9 +1,11 @@
-# Psychopathic Arcade — published game
+# Psychopathic Arcade
 
-Play: https://kirkcreason-dev.github.io/PsychopathicArcade/
+[Play all 20 games](https://kirkcreason-dev.github.io/PsychopathicArcade/)
 
-This twenty-game release adds Road Riot, a combat racer with three rival duels, and standard Xbox/PlayStation controller support for JCW Rumble and Ladder Wars. It also includes the previously merged Rustlas Poker and eight-player Road to the Show updates. Source: `779ef1730aa4f338b9efbd0b20ad0f64de657da6`, merged through https://github.com/kirkcreason-dev/PsychopathicArcade/pull/16.
+This release adds an illustrated Game Room with search, favorites and recent games. Try Gate Rush in Road to the Show, timed counters in Road Riot and the wrestling games, slow-motion aiming in Chicken Huntin’ and optional guides for board and card games. The arcade also has updated phone controls and controller support in both racers.
 
-Validation: 986 tests passed, 9 intentionally skipped, 0 failed in GitHub Actions run https://github.com/kirkcreason-dev/PsychopathicArcade/actions/runs/44954673051. Lint, type checking, standalone-source synchronization and production builds passed. Seventeen additional controller checks passed in the browser using simulated standard gamepads. Physical controller hardware remains a separate field check.
+[Release source](https://github.com/kirkcreason-dev/PsychopathicArcade/commit/8f344cdf8843b455561ec1d15bac2e5a219bc656) · [Pull request #17](https://github.com/kirkcreason-dev/PsychopathicArcade/pull/17) · [Arcade checks](https://github.com/kirkcreason-dev/PsychopathicArcade/actions/runs/51108840391)
 
-GitHub Pages publishes the root of `gh-pages`. Build source with `npm run build`, replace the static files with `dist/`, retain `.nojekyll`, update `version.json`, and keep `public/game.html` identical to `game.html` for existing links. Do not merge this generated branch into source branches.
+GitHub Actions recorded 1064 passing tests and 9 skipped tests. The gamepad checks simulate standard browser controllers.
+
+GitHub Pages publishes the root of `gh-pages`. Build with `npm run build` and use the files from `dist/`. Keep `.nojekyll`, update `version.json` and keep `public/game.html` identical to `game.html` for existing links. Keep this generated branch separate from the source branches.
