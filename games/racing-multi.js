@@ -112,7 +112,7 @@ const RACING_MULTI=(()=>{
     function unpack(raw,map){
       if(!keys(raw,['version','seed','phase','countdown','time','length','tick','remainder','racers','events','finishOrder','timedOut','collected']))return null;
       const n=Math.max(6,map.length);
-      if(raw.version!==1||!integer(raw.seed,4294967295)||raw.length!==15000||!['countdown','racing','finished'].includes(raw.phase)||!number(raw.time,0,180.000001)||!number(raw.countdown,0,3)||!integer(raw.tick,21960)||!number(raw.remainder,0,.25)||typeof raw.timedOut!=='boolean'||!Array.isArray(raw.racers)||raw.racers.length!==n)return null;
+      if(raw.rush!==undefined||raw.version!==1||!integer(raw.seed,4294967295)||raw.length!==15000||!['countdown','racing','finished'].includes(raw.phase)||!number(raw.time,0,180.000001)||!number(raw.countdown,0,3)||!integer(raw.tick,21960)||!number(raw.remainder,0,.25)||typeof raw.timedOut!=='boolean'||!Array.isArray(raw.racers)||raw.racers.length!==n)return null;
       if(raw.phase==='countdown'?(raw.tick>=360||raw.time!==0||Math.abs(raw.countdown-(3-raw.tick/120))>.00001):(raw.tick<360||raw.countdown!==0||Math.abs(raw.time-(raw.tick-360)/120)>.00001))return null;
       if(raw.timedOut&&(raw.phase!=='finished'||raw.time<180))return null;
       const racerKeys=['id','racerId','human','x','z','speed','boost','health','tickets','hits','invulnerable','steer','boosting','boostTime','boostHeld','drafting','drifting','driftCharge','driftDirection','driftTurbo','drifts','finishTime','dnf','playerSeat'];

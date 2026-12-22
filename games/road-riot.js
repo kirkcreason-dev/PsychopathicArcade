@@ -27,8 +27,11 @@ const ROAD_RIOT=(()=>{
   const attr=(el,key,value)=>{if(el.getAttribute(key)!==String(value))el.setAttribute(key,String(value));};
   const flag=(el,key,value)=>{if(el.classList.contains(key)!==value)el.classList.toggle(key,value);};
   const meter=(id,value)=>{const next=Math.round(Math.max(0,Math.min(100,value)));if($(id).value!==next)$(id).value=next;};
-  function controls(){const held=action=>[...keys.values(),...pointers.values()].includes(action);if(!driving())return{steer:0,brake:false,boost:false,attackLeft:false,attackRight:false,block:false};return{steer:Number(held('right'))-Number(held('left')),brake:held('brake'),boost:held('boost'),attackLeft:held('attackLeft'),attackRight:held('attackRight'),block:held('block')};}
-  function release(){keys.clear();pointers.clear();pulses.clear();for(const[id]of bindings)$(id)?.classList.remove('held');}
+  const pad=racingPad(true,pause,start,direction=>{
+    choose(ids[(ids.indexOf(chosen)+direction+ids.length)%ids.length]);
+  });
+  function controls(){const held=action=>[...keys.values(),...pointers.values()].includes(action);if(!driving())return{steer:0,brake:false,boost:false,attackLeft:false,attackRight:false,block:false};return pad.mix({steer:Number(held('right'))-Number(held('left')),brake:held('brake'),boost:held('boost'),attackLeft:held('attackLeft'),attackRight:held('attackRight'),block:held('block')});}
+  function release(){pad.reset();keys.clear();pointers.clear();pulses.clear();for(const[id]of bindings)$(id)?.classList.remove('held');}
   function strikeState(side){
     const p=state.racers[0];if(!driving()||p.crashTime>0)return'unavailable';
     if(p.blocking)return'guarding';
@@ -73,7 +76,9 @@ const ROAD_RIOT=(()=>{
       if(seen.has(e.id))continue;seen.add(e.id);
       if(state.time-e.time>1)continue;
       if(e.type==='strike'&&(e.racer===0||e.target===0)){
-        if(e.blocked){announce(e.target===0?'BLOCKED IT!':'RIVAL BLOCKED YOUR HIT','block');Sound.play('capture',.17);}
+        if(e.parry){announce('PERFECT BLOCK! · RELEASE & STRIKE','block',1100);Sound.play('matchChime',.25);}
+        else if(e.counter&&!e.blocked){announce('COUNTER HIT! · HEAVY DAMAGE','hit');Sound.play('slam',.32);}
+        else if(e.blocked){announce(e.target===0?'BLOCKED IT!':'RIVAL BLOCKED YOUR HIT','block');Sound.play('capture',.17);}
         else{announce(e.racer===0?'CLEAN HIT!'+(e.combo>1?' · '+e.combo+' HIT STREAK':''):'HIT! · BLOCK THE NEXT SWING','hit');Sound.play('slam',.22);}
       }
       if(e.type==='knockout'&&e.racer===0){announce('KNOCKOUT!','ko',1900);Sound.play('crowdPop',.35);}
@@ -167,8 +172,11 @@ const ROAD_RIOT=(()=>{
     disable('PauseBtn',!started||finished);text('PauseBtn',paused?'RESUME':'PAUSE');disable('SaveBtn',saved||!!pendingSave||!finished);text('SaveBtn',saved?'RECORD SAVED':pendingSave?'ENTER INITIALS':finished&&LB.rankOf('riot',R.score(state))<0?'VIEW RECORDS':'SAVE RECORD');
     text('StartBtn',assetError?'RETRY LOADING':assets?'START A RIOT':'LOADING RIDES…');disable('StartBtn',!assets&&!assetError);
     const threat=state.racers.find(r=>r.id!==0&&r.attackTime>R.constants.SWING_TIME&&R.attackTargets(state,r.id,r.attackSide)[0]?.id===0);
+    const counter=p.counterTime>0;
+    flag($('Screen'),'rr-counter',driving()&&counter);
+    flag($('BlockBtn'),'rr-parry-now',!!threat&&!p.blocking&&p.attackTime<=0&&p.parryCooldown<=0&&threat.attackTime<=R.constants.SWING_TIME+R.constants.PARRY_WINDOW);
     const readyLeft=strikeState(-1)==='ready',readyRight=strikeState(1)==='ready';
-    const status=assetError||(!started?'Pull alongside rivals. Lit strike buttons mean they’re in reach.':paused?'Race paused.':finished?'Race complete. Race again or save your device record.':state.phase==='countdown'?(state.duels[0].status==='active'?'FIRST FLAG · BEAT '+duelName(state.duels[0]).toUpperCase()+' FOR +250':'GET READY · AUTO-ACCELERATE ON GO'):p.crashTime>0?'WIPED OUT · BACK UP IN '+p.crashTime.toFixed(1)+'s':p.blocking?'GUARD UP · RELEASE TO STRIKE':threat?'INCOMING '+(threat.x<p.x?'LEFT':'RIGHT')+' · HOLD BLOCK':p.boostTime>0?'TURBO · +25% SPEED FOR 3 SECONDS':readyLeft&&readyRight?'BOTH SIDES IN RANGE · PICK YOUR TARGET':readyLeft?'LEFT RIVAL IN RANGE · STRIKE LEFT':readyRight?'RIGHT RIVAL IN RANGE · STRIKE RIGHT':p.attackCooldown>0?'RECOVERING · NEXT SWING IN '+p.attackCooldown.toFixed(1)+'s':'PULL ALONGSIDE · LIGHT UP A STRIKE BUTTON');text('Status',status);
+    const status=assetError||(!started?'Pull alongside rivals. Lit strike buttons mean they’re in reach.':paused?'Race paused.':finished?'Race complete. Race again or save your device record.':state.phase==='countdown'?(state.duels[0].status==='active'?'FIRST FLAG · BEAT '+duelName(state.duels[0]).toUpperCase()+' FOR +250':'GET READY · AUTO-ACCELERATE ON GO'):p.crashTime>0?'WIPED OUT · BACK UP IN '+p.crashTime.toFixed(1)+'s':counter?(p.blocking?'RELEASE BLOCK':'STRIKE NOW')+' · COUNTER '+p.counterTime.toFixed(1)+'s':p.blocking?'GUARD UP · RELEASE TO STRIKE':threat?'INCOMING '+(threat.x<p.x?'LEFT':'RIGHT')+' · TIME YOUR BLOCK':p.boostTime>0?'TURBO · +25% SPEED FOR 3 SECONDS':readyLeft&&readyRight?'BOTH SIDES IN RANGE · PICK YOUR TARGET':readyLeft?'LEFT RIVAL IN RANGE · STRIKE LEFT':readyRight?'RIGHT RIVAL IN RANGE · STRIKE RIGHT':p.attackCooldown>0?'RECOVERING · NEXT SWING IN '+p.attackCooldown.toFixed(1)+'s':'PULL ALONGSIDE · LIGHT UP A STRIKE BUTTON');text('Status',status);
     attr($('Status'),'data-warning',!!threat&&!p.blocking&&driving());
     text('SoundBtn',Sound.on?'SOUND ON':'SOUND OFF');attr($('SoundBtn'),'aria-label',Sound.on?'Mute sound':'Enable sound');
     text('Best',best?'PERSONAL BEST '+best.toLocaleString('en-US')+' · '+wins+' WINS':'Your first riot starts here.');
@@ -179,12 +187,13 @@ const ROAD_RIOT=(()=>{
       text('ResultDetail',(p.dnf?'Time limit':p.finishTime.toFixed(1)+' seconds')+' · '+(p.combatHits||0)+' hits · '+(p.knockouts||0)+' knockouts · '+(p.crashes||0)+' wipeouts');
       const points=R.scoreBreakdown(state);for(const [id,key]of[['Finish','finish'],['Hits','hits'],['Knockouts','knockouts'],['Tickets','tickets'],['Duels','duels'],['Time','timeBonus'],['Penalty','penalty']])text('Score'+id,points[key].toLocaleString('en-US'));
       const victories=state.duels.filter(d=>d.status==='won').length;text('DuelsWon','YOUR DUEL CARD · '+victories+(victories===1?' WIN':' WINS'));duelCard('DuelRecap');
-      hide('PenaltyRow',!points.penalty);text('ResultRecap',(newBest?'NEW PERSONAL BEST · ':'')+'BEST STREAK '+(p.bestCombo||0)+' HITS');
+      hide('PenaltyRow',!points.penalty);text('ResultRecap',(newBest?'NEW PERSONAL BEST · ':'')+'BEST STREAK '+(p.bestCombo||0)+' HITS'+(p.parries?' · '+p.parries+' PERFECT BLOCKS · '+p.counters+' COUNTERS':''));
       const list=$('Placements');if(list.dataset.tick!==String(state.tick)){list.dataset.tick=String(state.tick);list.replaceChildren();R.standings(state).forEach((r,i)=>{const li=document.createElement('li');li.classList.toggle('rr-you',r.id===0);const label=document.createElement('span'),time=document.createElement('b');label.textContent=(i+1)+'. '+name(r.racerId)+(r.id===0?' · YOU':'');time.textContent=r.dnf?'DNF':r.finishTime>state.time+.0001?'BEHIND':r.finishTime.toFixed(1)+'s';li.append(label,time);list.append(li);});}
     }
   }
   function frame(now){
     if(!active){raf=0;return;}
+    pad.poll(!started?'ready':paused?'paused':state.phase);
     const elapsed=last?(now-last)/1000:0;last=now;
     // A slow visible frame shouldn't open the pause menu or fast-forward the
     // opponents. Actual focus loss and backgrounding have their own handlers.

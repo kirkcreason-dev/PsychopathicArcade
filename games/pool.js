@@ -12,7 +12,9 @@ const POOL=(()=>{
   const humanTurn=()=>S.mode==='aiming'&&!(N&&N.pending)&&S.turn===side()&&!(S.playMode==='cpu'&&S.turn===1);
   const name=i=>S.playMode==='practice'?'PRACTICE':N?(i===side()?'YOU':'YOUR HOMIE'):S.playMode==='local'?'PLAYER '+(i+1):i===0?'YOU':({easy:'THE ROOKIE',normal:'THE JUGGALO',hard:'THE HUSTLER'}[S.difficulty]);
   function text(id,value){const el=$(id);if(el.textContent!==String(value))el.textContent=String(value);}
-  function stop(){cancelAnimationFrame(raf);raf=0;last=0;clearTimeout(cpuTimer);cpuTimer=0;pointer=null;}
+  let fineTimer=0,finePointer=null;
+  function stopFineAim(){clearTimeout(fineTimer);fineTimer=0;finePointer=null;}
+  function stop(){stopFineAim();cancelAnimationFrame(raf);raf=0;last=0;clearTimeout(cpuTimer);cpuTimer=0;pointer=null;}
   function cancelWork(){generation++;stop();}
   function run(){if(active&&S.mode==='rolling'&&!raf){last=0;raf=requestAnimationFrame(loop);}}
   function loop(now){raf=0;if(!active||S.mode!=='rolling')return;const dt=last?Math.min(.05,(now-last)/1000):0;last=now;step(dt);draw(now);if(S.mode==='rolling')raf=requestAnimationFrame(loop);}
@@ -102,6 +104,7 @@ const POOL=(()=>{
     const cue=S.balls.find(b=>b.id===0);Object.assign(cue,{x,y,vx:0,vy:0,pocketed:false});S.ballInHand=false;A.placement=null;S.notice='Cue ball placed. Aim your shot.';hud();draw();sendFrame();return true;
   }
   function shoot(params={},actor=side()){
+    stopFineAim();
     if(S.mode!=='aiming'||S.ballInHand||actor!==S.turn||N?.pending||P.moving(S.balls))return false;
     const angle=params.angle??A.angle,power=params.power??A.power,called=params.calledPocket??A.called;
     if(!Number.isFinite(angle)||Math.abs(angle)>Math.PI*100||!Number.isFinite(power)||power<.05||power>1)return false;
@@ -159,6 +162,13 @@ const POOL=(()=>{
     hud();draw();
   }
   function aimBy(delta){if(!humanTurn()||S.ballInHand)return;A.angle+=delta;draw();}
+  function bindFineAim(id,direction){
+    const button=$(id);button.addEventListener('pointerdown',e=>{if(e.button!==0||finePointer!==null||!humanTurn()||S.ballInHand)return;e.preventDefault();finePointer=e.pointerId;button.setPointerCapture(e.pointerId);aimBy(direction*Math.PI/1200);
+      const repeat=()=>{if(finePointer!==e.pointerId||!humanTurn()||S.ballInHand){stopFineAim();return;}aimBy(direction*Math.PI/1800);fineTimer=setTimeout(repeat,55);};fineTimer=setTimeout(repeat,280);
+    });
+    for(const type of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(type,e=>{if(e.pointerId===finePointer)stopFineAim();});
+    button.onclick=e=>{if(e.detail===0)aimBy(direction*Math.PI/1200);};
+  }
   function callPocket(index){if(!humanTurn()||!Number.isInteger(index)||index<0||index>5)return;A.called=index;hud();draw();}
   function pointerStart(e){
     if(e.button!==0||pointer!==null||!humanTurn())return;const point=view.point(e.clientX,e.clientY);if(!point)return;
@@ -240,7 +250,7 @@ const POOL=(()=>{
     $('PauseBtn').onclick=()=>pause();$('ResumeBtn').onclick=()=>pause(false);$('HomeBtn').onclick=()=>showScreen('menu');$('SoundBtn').onclick=toggleSound;
     $('SaveBtn').onclick=()=>{if(S.mode!=='over'||S.playMode!=='cpu'||S.winner!==0||S.saved)return;S.saved=true;LB.check('pool',S.scores[0],S.difficulty+' CPU · '+S.stats[0].shots+' shots');layout();};
     $('Power').oninput=()=>{A.power=Number($('Power').value)/100;hud();draw();};$('Guide').onchange=()=>{A.guide=$('Guide').checked;store.set('guide',A.guide);draw();};
-    $('AimLeft').onclick=()=>aimBy(-Math.PI/360);$('AimRight').onclick=()=>aimBy(Math.PI/360);
+    bindFineAim('AimLeft',-1);bindFineAim('AimRight',1);
     for(const el of $('PocketButtons').children)el.onclick=()=>callPocket(Number(el.dataset.plPocket));
     canvas.addEventListener('pointerdown',pointerStart);canvas.addEventListener('pointermove',e=>{if(e.pointerId===pointer)aimAt(view.point(e.clientX,e.clientY));});
     for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,e=>{if(e.pointerId===pointer)pointer=null;});

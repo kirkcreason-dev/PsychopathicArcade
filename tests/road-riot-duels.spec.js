@@ -80,8 +80,10 @@ function assertCrossing(time, actor, checkpoint, crossings) {
   expect(time).toBeLessThanOrEqual(crossing.to + 1e-6);
 }
 
-test('three checkpoint duels follow actual riders and award exactly the earned bonus', async ({ page }) => {
-  await startRace(page, 2);
+// Perfect guards change the outcome of seed 2. Keep both a sweep and a
+// mixed result so the check covers the award and the absence of a loss penalty.
+for(const [seed, expected] of [[2,750],[10,500]]) test('three checkpoint duels follow actual riders and award exactly the earned bonus (seed '+seed+')', async ({ page }) => {
+  await startRace(page, seed);
   const samples = [await drive(page, { stopAt: 'start' })];
   for (const checkpoint of checkpoints) {
     const leg = checkpoints.indexOf(checkpoint) + 1;
@@ -118,7 +120,7 @@ test('three checkpoint duels follow actual riders and award exactly the earned b
     await expect(row).toContainText(final.names[duel.rivalId], { ignoreCase: true });
     await expect(row).toContainText({ won: 'WIN +250', lost: 'LOSS', tied: 'TIE' }[duel.status]);
   }
-  expect(earned).toBe(500);
+  expect(earned).toBe(expected);
   expect(final.score.duels).toBe(earned);
   await expect(page.locator('#rrScoreDuels')).toContainText(earned.toLocaleString('en-US'));
   await expect(page.locator('#rrScore')).toHaveText(final.score.total.toLocaleString('en-US'));

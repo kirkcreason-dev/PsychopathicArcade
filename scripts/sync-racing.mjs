@@ -9,6 +9,7 @@ const parts=[
   ['racing-assets.js','ASSETS','/* CLAW CATALOG START */'],
   ['racing-rules.js','RULES','/* CLAW CATALOG START */'],
   ['racing-renderer.js','RENDERER','/* CLAW CATALOG START */'],
+  ['racing-pad.js','PAD','/* RACING GAME START */'],
   ['racing.js','GAME','/* CLAW CATALOG START */'],
   ['racing-music-data.js','MUSIC DATA','/* RACING GAME START */'],
   ['racing-music.js','MUSIC','/* RACING GAME START */'],

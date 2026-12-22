@@ -54,7 +54,7 @@
   #plScreen.pl-match .pl-ball-tray i{width:12px;height:12px;font-size:7px}
 }
 /* On shorter laptops the live rack owns the height; the rules can scroll separately. */
-@media(min-width:901px) and (max-height:850px){
+@media(min-width:901px) and (max-height:1000px){
   #plScreen.pl-match{padding-top:0;padding-bottom:0}
   #plScreen.pl-match .pl-heading{display:none}
   #plScreen.pl-match .pl-machine{display:flex;flex-direction:column;height:calc(100dvh - 28px)}
@@ -67,3 +67,38 @@
   #plScreen:not(.pl-match) .pl-stage{height:430px;min-height:430px;aspect-ratio:auto}
 }
 @media(prefers-reduced-motion:reduce){#plScreen *,#cardPool *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Midway cabinet finish: scoped to the play screen. */
+#plScreen { --pl-cream: #f5f0e5; --pl-gold: #d2bb89; --pl-mint: #c7f875; }
+#plScreen .pl-brand b, #plScreen .pl-panel h2, #plScreen .pl-guide h3 { font-family: var(--midway-display, Impact, sans-serif); font-style: normal; color: #f5f0e5; text-shadow: none; letter-spacing: .015em; }
+#plScreen .pl-brand small, #plScreen .pl-eyebrow { color: #a6cfbd; }
+#plScreen .pl-machine { background: #080e11; border-color: #3d5851; border-radius: 8px; box-shadow: 0 22px 65px #000a; }
+#plScreen .pl-players { background: #0c1518; border-bottom-color: #334841; }
+#plScreen .pl-player { border-radius: 3px; }
+#plScreen .pl-player b { color: #d6f3b8; }
+#plScreen .pl-player strong { font-family: var(--midway-display, Impact, sans-serif); color: #f3efdf; font-variant-numeric: tabular-nums; }
+#plScreen .pl-player.active { background: #1e3326; border-color: #a9d679; box-shadow: inset 3px 0 #c7f875; }
+#plScreen .pl-player:nth-child(3).active { background: #332131; border-color: #c977a8; box-shadow: inset 3px 0 #eb99ca; }
+#plScreen .pl-versus { border-color: #a9b49a; background: #05090a; box-shadow: inset 0 0 0 3px #1c2828; }
+#plScreen .pl-message { background: #101b1d; border-color: #334841; }
+#plScreen .pl-message b { color: #c7f875; }
+#plScreen .pl-message span { color: #e2e6df; }
+#plScreen .pl-stage { background: #060b0e; }
+#plScreen .pl-overlay { background: #070d10e8; }
+#plScreen .pl-panel { background: #111c1f; border-color: #698274; border-radius: 5px; box-shadow: 0 20px 55px #000b; }
+#plScreen .pl-panel select { background: #0b1417; border-color: #577168; color: #f5f0e5; border-radius: 4px; }
+#plScreen .pl-panel label { color: #bdc8b7; }
+#plScreen .pl-primary { background: #c7f875; border-color: #e5ffb8; color: #16200d; box-shadow: 0 3px 0 #30431b; border-radius: 4px; }
+#plScreen .pl-secondary, #plScreen .pl-nudge button { background: #172325; color: #e5eadd; border-color: #4e6961; border-radius: 4px; }
+#plScreen .pl-shot-controls { background: #0e191c; border-color: #425e55; }
+#plScreen .pl-power-row output { font-family: var(--midway-display, Impact, sans-serif); color: #f3f1dd; font-variant-numeric: tabular-nums; }
+#plScreen .pl-power-row input { accent-color: #c7f875; }
+#plScreen .pl-power-row > label, #plScreen .pl-guide-toggle { color: #c9d6c8; }
+#plScreen .pl-pocket-call > b { color: #f6df9d; }
+#plScreen .pl-pocket-call button { background: #15242a; border-color: #678c8a; color: #e6eeeb; }
+#plScreen .pl-pocket-call button[aria-pressed=true] { background: #b1f2df; color: #07201a; border-color: #f2fffc; box-shadow: 0 0 0 2px #c4ffe044; }
+#plScreen .pl-footer { background: #090f12; border-color: #33443f; }
+#plScreen .pl-guide > div, #plScreen .pl-guide details { background: #101719; border-color: #344942; border-radius: 5px; }
+#plScreen .pl-guide h3 { color: #d4e6c0; }
+#plScreen .pl-result-score { font-family: var(--midway-display, Impact, sans-serif); color: #c7f875; }
+#plScreen button:focus-visible, #plScreen input:focus-visible, #plScreen select:focus-visible { outline-color: #dbffc0; }

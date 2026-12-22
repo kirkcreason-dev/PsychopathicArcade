@@ -361,7 +361,7 @@ const RACING_RENDERER=(()=>{
         const target=selectCombatTarget(state,player,side);
         if(!target)continue;
         const p=point(target.z-player.z,target.x);if(!p)continue;
-        const ready=!(player.attackCooldown>0)&&!(player.attackTime>0)&&!player.blocking,color=ready?'#ffe3a1':'#c4b49a';
+        const ready=!(player.attackCooldown>0)&&!(player.attackTime>0)&&!player.blocking,color=player.counterTime>0?'#6ffff0':ready?'#ffe3a1':'#c4b49a';
         // Ground brackets identify the target without obscuring rider artwork.
         ctx.save();ctx.strokeStyle=color;ctx.lineWidth=2.5;const r=clamp(p.course*.13,12,35);
         for(const direction of[-1,1]){ctx.beginPath();ctx.moveTo(p.x+direction*r,p.y-4);ctx.lineTo(p.x+direction*(r+5),p.y+3);ctx.lineTo(p.x+direction*r,p.y+8);ctx.stroke();}
@@ -500,11 +500,49 @@ const RACING_RENDERER=(()=>{
         labelBoxes.push({x,y,w,h});shown++;
       }
     }
+    // The two light posts are projected at the exact limits used by crossGate.
+    // Keep the centre transparent so opponents are visible through the opening.
+    function rushGate({p,d,gate,charged,number}){
+      const half=p.course*gate.width;
+      const h=Math.min(height*.44,p.course*.57);
+      const rim=charged?'#ffd36a':'#64f6ee';
+      const bar=clamp(half*.08,2,9);
+      ctx.save();
+      ctx.translate(p.x,p.y);
+      ctx.globalAlpha=clamp((1120-d)/180,0,1);
+      ctx.fillStyle=charged?'#ffad2422':'#2af3eb21';
+      ctx.fillRect(-half,-h,2*half,h);
+      ctx.fillStyle=rim;
+      ctx.fillRect(-half,0,half*2,Math.max(2,bar*.65));
+      for(const direction of [-1,1]){
+        const x=direction*half;
+        ctx.fillStyle='#0a1522';ctx.fillRect(x-bar,-h,bar*2,h);
+        ctx.fillStyle=rim;ctx.fillRect(x-bar*.5,-h,bar,h);
+        for(let j=1;j<=3;j++){
+          const y=-h*j/4;
+          polygon([[x,y-bar],[x+bar*direction,y],[x,y+bar],[x-bar*direction,y]],'#fff8d8');
+        }
+      }
+      const top=clamp(h*.18,9,26);
+      ctx.fillStyle=rim;ctx.fillRect(-half-bar,-h-top,half*2+2*bar,top);
+      ctx.fillStyle='#061a23';ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.font='900 '+Math.round(top*.8)+'px Arial,sans-serif';
+      ctx.fillText(charged?'⚡ '+number:String(number),0,-h-top*.45,half*1.8);
+      ctx.restore();
+    }
     function populate(state,player){
       sprites.length=0;labels.length=0;impacts.length=0;ownBox=null;
       const duels = state.combat ? state.duels : null;
       const featuredRivalId = state.phase !== 'finished' ? duels?.find(duel => duel.status === 'active')?.rivalId : null;
       combatLeft=state.combat?selectCombatTarget(state,player,-1):null;combatRight=state.combat?selectCombatTarget(state,player,1):null;
+      if(state.rush){
+        const run=state.rush;
+        for(let i=run.next;i<run.gates.length;i++){
+          const gate=run.gates[i],d=gate.z-player.z;
+          if(d>1120)break;
+          sprites.push({type:'rush',p:point(d,gate.x),d,gate,number:i+1,charged:i===run.next&&run.chain%3===2});
+        }
+      }
       for(const object of state.objects){const d=object.z-player.z;if(d<-18||d>1800||object.collectedBy.includes(player.id))continue;const p=point(d,object.x);if(p)sprites.push({d,type:'object',object,p});}
       // A single outside-bend sign gives direction without a wall of arrows.
       // Passed scenery fades before its perspective can overwhelm the rider.
@@ -526,6 +564,7 @@ const RACING_RENDERER=(()=>{
           const featured = !sprite.own && sprite.racer.id === featuredRivalId && sprite.racer.finishTime === null;
           vehicle(sprite.racer,p,state,sprite.own,sprite.d,featured);
         }
+        else if(sprite.type==='rush')rushGate(sprite);
         else if(sprite.type==='native')nativeScenery(sprite);
         else if(sprite.type==='object'){
           const o=sprite.object,pickup=['ticket','boost','repair'].includes(o.kind);

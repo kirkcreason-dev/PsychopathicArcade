@@ -6,6 +6,7 @@ const ROAD_RIOT_RULES=(()=>{
   const FIXED_DT=1/120,LENGTH=15000,MAX_TIME=180,ROAD_EDGE=.86,MAX_SPEED=312.5;
   const PLAYER_WINDUP=.24,RIVAL_WINDUP=.40,SWING_TIME=.18,ATTACK_RANGE_Z=38,ATTACK_RANGE_X=.68,ATTACK_MIN_X=.08;
   const CRASH_TIME=2.2,RECOVERY_HEALTH=75,RECOVERY_PROTECTION=1.8,BOOST_DURATION=3,BOOST_COST=30,BOOST_MULTIPLIER=1.25;
+  const PARRY_WINDOW=.18,PARRY_RECOVERY=.65,COUNTER_TIME=1.1,COUNTER_WINDUP=.12;
   const CONTACT_WIDTH=.30,CONTACT_LENGTH=26,CONTACT_SIDE_RATE=2.4;
   const DUEL_BONUS=250, DUEL_MAX_LEAD=280, DUEL_MAX_TRAIL=75, DUEL_MIN_DISTANCE=1600;
   const curveAt=BASE.curveAt,zoneAt=BASE.zoneAt;
@@ -34,7 +35,7 @@ const ROAD_RIOT_RULES=(()=>{
         steer:0,boosting:false,boostTime:0,boostHeld:false,drafting:false,drifting:false,driftCharge:0,driftDirection:0,driftTurbo:0,drifts:0,
         tickets:0,hits:0,invulnerable:0,finishTime:null,dnf:false,
         attackSide:0,attackTime:0,attackCooldown:0,attackResolved:false,attackLeftHeld:false,attackRightHeld:false,
-        blocking:false,crashTime:0,hurtTime:0,combatHits:0,knockouts:0,combo:0,bestCombo:0,comboTime:0,crashes:0})),
+        blocking:false,blockHeld:false,parryTime:0,parryCooldown:0,counterTime:0,counterSwing:false,parries:0,counters:0,crashTime:0,hurtTime:0,combatHits:0,knockouts:0,combo:0,bestCombo:0,comboTime:0,crashes:0})),
       objects:route(seed),events:[],finishOrder:[],duels:[1,2,3].map(leg=>({
         leg,checkpoint:leg*LENGTH/3,rivalId:null,status:'upcoming',startTime:null,startGap:null,playerCross:null,rivalCross:null,bonus:0
       }))};
@@ -132,29 +133,42 @@ const ROAD_RIOT_RULES=(()=>{
       boost:(s.time+index*.61)%8<.22&&r.boost>=BOOST_COST&&r.boostTime<=0&&Math.abs(target-r.x)<.24&&!block,
       attackLeft:canAttack&&side===-1&&!r.attackLeftHeld,attackRight:canAttack&&side===1&&!r.attackRightHeld,block};
   }
-  function clearAttack(r){r.attackTime=0;r.attackSide=0;r.attackResolved=false;}
+  function clearAttack(r){r.counterSwing=false;r.attackTime=0;r.attackSide=0;r.attackResolved=false;}
   function clearBoost(r){if(r.boostTime>0)r.speed/=BOOST_MULTIPLIER;r.boostTime=0;r.boosting=false;}
   function crash(s,r,attacker=null){
     if(r.crashTime>0||r.finishTime!==null)return;
-    clearBoost(r);clearAttack(r);r.blocking=false;r.crashTime=CRASH_TIME;r.health=0;r.speed*=.35;r.invulnerable=0;r.combo=0;r.comboTime=0;r.crashes++;
+    clearBoost(r);clearAttack(r);r.blocking=false;r.parryTime=r.counterTime=0;r.crashTime=CRASH_TIME;r.health=0;r.speed*=.35;r.invulnerable=0;r.combo=0;r.comboTime=0;r.crashes++;
     if(attacker){attacker.knockouts++;emit(s,{type:'knockout',racer:attacker.id,target:r.id});}
     emit(s,{type:'crash',racer:r.id,by:attacker?.id??null});
   }
   function hit(s,attacker,target,side){
     if(target.crashTime>0||target.finishTime!==null||target.invulnerable>0)return false;
-    const blocked=target.blocking,base=attacker.human?22+(Math.min(attacker.combo,3)*2):s.difficulty==='easy'?13:s.difficulty==='hard'?20:17;
+    // Only a fresh, well-timed guard gives a free counter. Holding block
+    // still absorbs most damage, but cannot repeatedly replenish this window.
+    if(target.human && target.blocking && target.parryTime>0){
+      target.parries++;
+      target.parryTime=0;
+      target.counterTime=COUNTER_TIME;
+      target.attackCooldown=0;
+      target.invulnerable=.2;
+      target.hurtTime=.32;
+      emit(s,{type:'strike',racer:attacker.id,target:target.id,side,damage:0,blocked:true,parry:true,combo:attacker.combo});
+      return true;
+    }
+    const counter=attacker.counterSwing;
+    const blocked=target.blocking,base=attacker.human?(counter?36:22)+(Math.min(attacker.combo,3)*2):s.difficulty==='easy'?13:s.difficulty==='hard'?20:17;
     const damage=blocked?Math.max(2,Math.round(base*.18)):base;
     target.health=clamp(target.health-damage/tune(target).armor,0,100);target.hits++;target.hurtTime=.32;target.invulnerable=blocked?.20:.45;
     target.x=clamp(target.x+side*(blocked?.025:.12),-1,1);target.speed*=blocked?.96:.83;
-    if(!blocked){attacker.combatHits++;attacker.combo=attacker.comboTime>0?attacker.combo+1:1;attacker.comboTime=4;attacker.bestCombo=Math.max(attacker.bestCombo,attacker.combo);}
-    emit(s,{type:'strike',racer:attacker.id,target:target.id,side,damage,blocked,combo:attacker.combo});
+    if(!blocked){if(counter)attacker.counters++;attacker.combatHits++;attacker.combo=attacker.comboTime>0?attacker.combo+1:1;attacker.comboTime=4;attacker.bestCombo=Math.max(attacker.bestCombo,attacker.combo);}
+    emit(s,{type:'strike',racer:attacker.id,target:target.id,side,damage,blocked,counter,combo:attacker.combo});
     if(target.health<=0)crash(s,target,attacker);
     return true;
   }
   function finish(s,r,time,projected=false){
     if(r.finishTime!==null)return;
     r.z=LENGTH;r.speed=0;r.steer=0;r.finishTime=time;r.boosting=false;r.boostTime=0;r.boostHeld=false;r.blocking=false;r.crashTime=0;r.drafting=false;
-    r.attackLeftHeld=r.attackRightHeld=false;clearAttack(r);s.finishOrder.push(r.id);emit(s,{type:'finish',racer:r.id,finishTime:time,projected});
+    r.attackLeftHeld=r.attackRightHeld=r.blockHeld=false;r.parryTime=r.parryCooldown=r.counterTime=0;clearAttack(r);s.finishOrder.push(r.id);emit(s,{type:'finish',racer:r.id,finishTime:time,projected});
   }
   function endRace(s,cutoff){
     s.timedOut=cutoff;
@@ -233,6 +247,11 @@ const ROAD_RIOT_RULES=(()=>{
       const newLeft=left&&!r.attackLeftHeld,newRight=right&&!r.attackRightHeld,newBoost=boost&&!r.boostHeld;
       r.attackLeftHeld=left;r.attackRightHeld=right;r.boostHeld=boost;
       r.attackCooldown=Math.max(0,r.attackCooldown-FIXED_DT);r.invulnerable=Math.max(0,r.invulnerable-FIXED_DT);r.hurtTime=Math.max(0,r.hurtTime-FIXED_DT);
+      const guardPressed=a.block===true&&!r.blockHeld;
+      r.blockHeld=a.block===true;
+      r.counterTime=Math.max(0,r.counterTime-FIXED_DT);
+      r.parryTime=Math.max(0,r.parryTime-FIXED_DT);
+      r.parryCooldown=Math.max(0,r.parryCooldown-FIXED_DT);
       r.comboTime=Math.max(0,r.comboTime-FIXED_DT);if(!r.comboTime)r.combo=0;
       if(r.crashTime>0){
         r.crashTime=r.crashTime<=FIXED_DT+1e-9?0:r.crashTime-FIXED_DT;r.steer=0;r.blocking=false;r.speed=Math.max(0,r.speed-140*FIXED_DT);r.z=Math.min(LENGTH-1,r.z+r.speed*FIXED_DT);
@@ -243,11 +262,18 @@ const ROAD_RIOT_RULES=(()=>{
       r.steer+=(steer-r.steer)*Math.min(1,FIXED_DT*12);
       const offroad=Math.abs(r.x)>ROAD_EDGE,bend=curveAt(r.z);
       r.drafting=previous.some((o,i)=>i!==r.id&&o.live&&o.z-r.z>18&&o.z-r.z<140&&Math.abs(o.x-r.x)<.18)&&r.speed>80;
-      r.blocking=a.block===true&&r.attackTime<=0;
+      r.blocking=r.blockHeld&&r.attackTime<=0;
+      if(!r.blocking)r.parryTime=0;
+      else if(r.human&&guardPressed&&r.parryCooldown<=0){
+        r.parryTime=PARRY_WINDOW;
+        r.parryCooldown=PARRY_RECOVERY;
+      }
       if(newBoost&&r.boostTime<=0&&!brake&&!offroad&&!r.blocking&&r.boost>=BOOST_COST){r.boost-=BOOST_COST;r.boostTime=BOOST_DURATION;}
       r.boosting=r.boostTime>0;if(!r.boosting)r.boost=clamp(r.boost+FIXED_DT*(8+(r.drafting?5:0)),0,100);
       if(r.attackTime<=0&&r.attackCooldown<=0&&!r.blocking&&r.speed>35&&newLeft!==newRight){
-        r.attackSide=newLeft?-1:1;r.attackTime=(r.human?PLAYER_WINDUP:RIVAL_WINDUP)+SWING_TIME;r.attackResolved=false;
+        r.counterSwing=r.counterTime>0;
+        r.counterTime=0;
+        r.attackSide=newLeft?-1:1;r.attackTime=(r.counterSwing?COUNTER_WINDUP:r.human?PLAYER_WINDUP:RIVAL_WINDUP)+SWING_TIME;r.attackResolved=false;
         r.attackCooldown=r.human?.85:s.difficulty==='hard'?1.15:s.difficulty==='easy'?1.8:1.45;
         emit(s,{type:'attack',racer:r.id,side:r.attackSide});
       }
@@ -294,5 +320,5 @@ const ROAD_RIOT_RULES=(()=>{
     result.total=Math.max(1,sum);result.finish+=result.total-sum;return result;
   }
   function score(s){return scoreBreakdown(s).total;}
-  return Object.freeze({create,advance,standings,score,scoreBreakdown,aiInput,attackTargets,roster,kinds,curveAt,zoneAt,constants:Object.freeze({FIXED_DT,LENGTH,MAX_TIME,ROAD_EDGE,MAX_SPEED,PLAYER_WINDUP,RIVAL_WINDUP,SWING_TIME,ATTACK_RANGE_Z,ATTACK_RANGE_X,ATTACK_MIN_X,CRASH_TIME,RECOVERY_HEALTH,RECOVERY_PROTECTION,BOOST_DURATION,BOOST_COST,BOOST_MULTIPLIER,CONTACT_WIDTH,CONTACT_LENGTH,CONTACT_SIDE_RATE})});
+  return Object.freeze({create,advance,standings,score,scoreBreakdown,aiInput,attackTargets,roster,kinds,curveAt,zoneAt,constants:Object.freeze({FIXED_DT,LENGTH,MAX_TIME,ROAD_EDGE,MAX_SPEED,PARRY_WINDOW,PARRY_RECOVERY,COUNTER_TIME,COUNTER_WINDUP,PLAYER_WINDUP,RIVAL_WINDUP,SWING_TIME,ATTACK_RANGE_Z,ATTACK_RANGE_X,ATTACK_MIN_X,CRASH_TIME,RECOVERY_HEALTH,RECOVERY_PROTECTION,BOOST_DURATION,BOOST_COST,BOOST_MULTIPLIER,CONTACT_WIDTH,CONTACT_LENGTH,CONTACT_SIDE_RATE})});
 })();

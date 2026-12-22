@@ -43,3 +43,52 @@ body.riot-match{overflow:hidden}#rrScreen.rr-match{position:fixed;inset:0;z-inde
   .rr-route .rr-rival-gap{font-size:9px;margin-top:3px;padding-top:3px}
   .rr-duel-card{padding:7px 9px;margin:8px 0}.rr-duel-card li{min-height:22px}
 }
+
+/* Midway cabinet finish: scoped to the play screen. */
+#rrScreen { --rr-paper: #f6eddd; --rr-red: #ff7659; --rr-lime: #d7f383; }
+#rrScreen .rr-brand h1, #rrScreen .rr-brief h2, #rrScreen .rr-dialog h2 { font-family: var(--midway-display, Impact, sans-serif); color: #f6eddd; letter-spacing: .015em; }
+#rrScreen .rr-brand em, #rrScreen .rr-brief h2 em { color: #ff7659; }
+#rrScreen .rr-machine { background: #0c1015; border-color: #725047; border-radius: 7px; box-shadow: 0 25px 70px #000a; }
+#rrScreen .rr-overlay { background: #09090fe8; }
+#rrScreen .rr-panel { background: #12151b; border-color: #805847; border-radius: 5px; }
+#rrScreen .rr-brief { background: linear-gradient(145deg, #32171d, #14151c 75%); border-color: #805847; }
+#rrScreen .rr-kicker { color: #f0bd94; }
+#rrScreen .rr-rules b { color: #fa8b65; }
+#rrScreen .rr-rider { background: radial-gradient(ellipse at 50% 25%, #39312b, #171b20 75%); border-color: #65594f; border-radius: 4px; }
+#rrScreen .rr-rider[aria-pressed=true] { background: radial-gradient(ellipse at 50% 25%, #64432c, #241b1b 75%); border-color: #ffc18c; box-shadow: inset 0 0 0 2px #ffc18c; }
+#rrScreen .rr-options select { background: #0e141b; border-color: #746150; color: #eee5d8; }
+#rrScreen .rr-primary { background: #ff7659; border-color: #ffc9a0; color: #29130c; box-shadow: 0 3px 0 #702b23; }
+#rrScreen .rr-secondary { background: #1b2028; border-color: #6c5e58; color: #e6ddd5; }
+#rrScreen .rr-position, #rrScreen .rr-speed, #rrScreen .rr-route { background: #090e15ed; border-color: #b18c676e; border-radius: 3px; box-shadow: 0 3px 10px #0007; }
+#rrScreen .rr-position strong, #rrScreen .rr-speed strong, #rrScreen .rr-score { font-family: var(--midway-display, Impact, sans-serif); font-variant-numeric: tabular-nums; }
+#rrScreen .rr-position { border-left: 3px solid #ff7659; }
+#rrScreen .rr-position strong { color: #ffcf9f; }
+#rrScreen .rr-speed strong { color: #fff3d9; }
+#rrScreen .rr-route[data-state=active] { border-color: #bd97d5; background: #15111fed; }
+#rrScreen .rr-combat-readout > span { background: #090d14e8; border-color: #ff7659; }
+#rrScreen .rr-combat-readout b { font-family: var(--midway-display, Impact, sans-serif); color: #f5e6c8; }
+#rrScreen .rr-hud-bottom > div { background: #090e15ed; border-color: #9d88666e; border-radius: 3px; }
+#rrScreen .rr-hud-bottom b { font-variant-numeric: tabular-nums; }
+#rrScreen .rr-feedback { background: #1e1115f5; border-color: #ec9876; box-shadow: 0 4px 14px #0009; }
+#rrScreen .rr-feedback[data-kind=duel] { background: #25192df5; border-color: #d4adea; }
+#rrScreen .rr-feedback[data-kind=block] { border-color: #b9dbf1; }
+#rrScreen .rr-console { background: #0e131a; border-color: #6c493d; }
+#rrScreen .rr-status { background: #0a0d13; color: #ddd1c0; }
+#rrScreen .rr-control { background: #1c2832; border-color: #6c7c85; border-radius: 4px; color: #f6eddd; box-shadow: 0 3px 0 #03060a; }
+#rrScreen .rr-strike { background: #612c2d; border-color: #c17b60; color: #ffe8cd; }
+#rrScreen .rr-strike.in-range { background: #f28a57; border-color: #ffe2aa; color: #27140c; box-shadow: inset 0 0 0 2px #ffdaa1, 0 3px 0 #03060a; }
+#rrScreen .rr-block { background: #16303c; border-color: #81b5c7; }
+#rrScreen .rr-boost { background: #c5df80; border-color: #e6ffac; color: #1d280d; }
+#rrScreen .rr-boost[data-state=empty] { background: #263020; border-color: #738253; color: #bac8a1; }
+#rrScreen .rr-control.held { filter: brightness(1.2); }
+#rrScreen .rr-footer { background: #090d12; border-color: #423d40; }
+#rrScreen .rr-score-breakdown, #rrScreen .rr-placements li { background: #0b1016; border-color: #48444a; }
+#rrScreen .rr-duel-card { background: #19121f; border-color: #87678e; border-left-color: #c39bde; }
+#rrScreen .rr-placements li.rr-you { border-color: #c5df80; color: #e7f6bb; }
+
+#rrScreen.rr-counter .rr-strike,
+#rrScreen #rrBlockBtn.rr-parry-now {
+  background:#14605e;color:white;border-color:#affffe;box-shadow:0 0 0 2px #79f6eb inset;
+}
+#rrScreen.rr-counter .rr-status {color:#99fff2}
+#rrScreen.rr-counter .rr-strike.in-range {background:#9affee;color:#06201e}

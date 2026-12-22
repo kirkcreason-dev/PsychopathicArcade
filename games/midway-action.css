@@ -1,0 +1,182 @@
+/* Midway action cabinets. All selectors are confined to these six games. */
+:is(#gcScreen,#pinballScreen,#ahScreen,#shScreen,#khScreen,#clScreen){
+  --ma-ink:#0b0913;--ma-panel:#171120;--ma-edge:#59405b;--ma-ivory:#f5ecd9;
+  --ma-lime:#c5f767;--ma-pink:#f36bad;--ma-amber:#ffcb72;--ma-muted:#b8a9c1;
+  --ma-accent:var(--ma-pink);color:var(--ma-ivory);isolation:isolate;
+}
+#gcScreen{--ma-accent:var(--ma-lime)}#pinballScreen{--ma-accent:var(--ma-amber)}#ahScreen{--ma-accent:#91e4d5}#shScreen{--ma-accent:var(--ma-amber)}#khScreen{--ma-accent:var(--ma-lime)}
+:is(#gcScreen,#pinballScreen,#ahScreen) .arena{background:radial-gradient(ellipse at 50% 10%,#33203966,transparent 66%),#0b0912;border:1px solid var(--ma-edge);border-radius:24px;padding:20px;gap:18px;box-shadow:0 25px 65px #0008,inset 0 1px #b68caa26}
+:is(#gcScreen,#pinballScreen,#ahScreen) .bg-splat{display:none}
+:is(#gcScreen,#pinballScreen,#ahScreen) .pb-score-card{background:linear-gradient(145deg,#211729,#100e19);border:1px solid #533e58;border-radius:10px;padding:13px 12px;box-shadow:inset 0 1px #b698af1f}
+:is(#gcScreen,#pinballScreen,#ahScreen) .psc-lbl{color:#b8a9c1;font-size:10px;letter-spacing:.16em;line-height:1.4}
+:is(#gcScreen,#pinballScreen,#ahScreen) .psc-val{color:var(--ma-ivory);font:clamp(23px,3vw,34px)/1.3 var(--display);text-shadow:none;font-variant-numeric:tabular-nums}
+:is(#gcScreen,#pinballScreen,#ahScreen) .psc-sub{color:var(--ma-accent);font-size:20px}
+#pinballScreen .pb-score-card.active{border-color:var(--ma-amber);box-shadow:inset 0 3px var(--ma-amber),0 0 22px #ffcb7210}
+:is(#gcCanvasWrap,#pbCanvasWrap,#ahCanvasWrap){border-radius:16px;box-shadow:0 0 0 1px #b896a166,0 0 0 5px #15121f,0 18px 45px #0009}
+:is(#gcCanvas,#pbCanvas,#ahCanvas){border-radius:16px;box-shadow:none}
+:is(#gcScreen,#pinballScreen,#ahScreen) .game-logo{margin:5px 0 15px}
+:is(#gcScreen,#pinballScreen,#ahScreen) .game-logo img{max-width:100%;object-fit:contain}
+:is(#gcScreen,#pinballScreen,#ahScreen) .ctl-row{gap:10px;margin-top:18px}
+:is(#gcScreen,#pinballScreen,#ahScreen) .flip-btn{min-height:48px;border-width:1px;border-radius:8px;font:16px/1 var(--display);letter-spacing:.07em;padding:15px 18px;box-shadow:0 3px #0008}
+:is(#gcScreen,#pinballScreen,#ahScreen) .flip-btn.left{background:#422033;border-color:#d074a1;color:#ffe4ef}
+:is(#gcScreen,#pinballScreen,#ahScreen) .flip-btn.right{background:#283827;border-color:#9bc16a;color:#dfffb2}
+:is(#gcScreen,#pinballScreen,#ahScreen) .flip-btn.launch{background:linear-gradient(#f9d38d,#dbac5e);border-color:#ffdf9b;color:#221725}
+:is(#gcScreen,#pinballScreen,#ahScreen) .flip-btn:active{transform:translateY(2px);box-shadow:0 1px #0008}
+:is(#gcScreen,#pinballScreen,#ahScreen) :is(.text-btn,.seg button){min-height:42px;border-radius:7px}
+:is(#gcScreen,#pinballScreen,#ahScreen) :is(.gc-legend,.ah-legend){font-size:12px;color:#c5b5ce;line-height:1.8}
+:is(#gcAttract,#pbAttract,#ahAttract){background:linear-gradient(180deg,#100a17d9,#100a17f0);border:1px solid #99718c66;backdrop-filter:blur(2px)}
+:is(#gcAttract .gca-in,#pbAttract .pba-in,#ahAttract .aha-in){gap:12px;padding:20px;width:100%;max-height:100%;overflow:auto}
+:is(#gcAttract .gca-hint,#pbAttract .pba-hint,#ahAttract .aha-hint){font-size:12px;letter-spacing:.02em;line-height:1.65;color:#d0c1d6}
+:is(#gcPause,#gcOver,#pbOver,#ahOver) .v-card{max-height:100%;overflow:auto;background:#17111f;border:1px solid #87637d;border-radius:16px;box-shadow:0 15px 45px #000a}
+#gcScreen .gs-l{color:#c3b2ca}#gcScreen .gc-stat{background:#211829;border-color:#48354d}
+#gcScreen .gc-welcome{background:#1c1923;border-color:#655948;color:#d6eeb1;font-size:17px;letter-spacing:.12em}
+#gcTouch{display:grid;grid-template-columns:48px 1fr 1fr 48px;width:min(100%,400px);gap:8px}
+#gcTouch .flip-btn{min-width:0;padding:13px 5px;min-height:48px}
+
+/* Gallery cabinets: shared instruments, each game keeps its own accent/art. */
+:is(#shScreen,#khScreen,#clScreen) :is(.sh-heading,.kh-heading,.cl-heading){border-bottom:1px solid #4a304b;padding:4px 0 15px;margin:0 0 18px;gap:18px}
+:is(#shScreen,#khScreen,#clScreen) :is(.sh-brand,.kh-brand,.cl-brand){font-family:var(--midway-display,var(--display));letter-spacing:.01em;text-shadow:3px 3px #07060d}
+:is(#shScreen,#khScreen,#clScreen) :is(.sh-brand small,.kh-brand small,.cl-brand small){color:var(--ma-muted);letter-spacing:.27em;font-size:12px}
+:is(#shScreen,#khScreen,#clScreen) :is(.sh-brand b,.kh-brand b,.cl-brand b){color:var(--ma-ivory)}
+:is(#shScreen,#khScreen) :is(.sh-edition,.kh-edition){color:var(--ma-muted);letter-spacing:.12em;line-height:1.6;font-size:10px}
+:is(#shScreen,#khScreen,#clScreen) :is(.sh-cabinet,.kh-cabinet,.cl-machine){border:1px solid #8a637e;border-radius:18px;background:#100c19;box-shadow:0 22px 70px #0009,0 0 0 4px #17121e,0 0 40px #b7476a0a}
+:is(#shScreen,#khScreen,#clScreen) :is(.sh-hud,.kh-hud,.cl-hud){background:linear-gradient(120deg,#281a2d,#14101e);border-bottom:1px solid #62435b;padding:13px 14px;gap:8px}
+:is(#shScreen,#khScreen,#clScreen) :is(.sh-hud,.kh-hud,.cl-hud)>div{min-width:0;border-right:1px solid #5d445144}
+:is(#shScreen,#khScreen,#clScreen) :is(.sh-hud,.kh-hud,.cl-hud)>div:last-child{border:0}
+:is(#shScreen,#khScreen,#clScreen) :is(.sh-hud,.kh-hud,.cl-hud) small{color:#baabc5;letter-spacing:.15em;font-size:10px;line-height:1.3}
+:is(#shScreen,#khScreen,#clScreen) :is(.sh-hud,.kh-hud,.cl-hud) strong{color:var(--ma-ivory);font-size:clamp(21px,3vw,29px);font-variant-numeric:tabular-nums;text-shadow:none}
+#shCombo,#khCombo,#clDrops{color:var(--ma-accent)!important}
+:is(#shScreen,#khScreen) :is(.sh-footer,.kh-footer){background:#17121f;border-top:1px solid #61415b;padding:12px 14px}
+:is(#shStatus,#khStatus,#clStatus){color:#e4d4e5;font-size:12px;line-height:1.45;min-height:18px;letter-spacing:.015em}
+:is(#shScreen,#khScreen) :is(.sh-meter,.kh-meter){height:7px;border:1px solid #5a435b;background:#080a13;border-radius:5px;overflow:hidden}
+:is(#shMeterFill,#khMeterFill){background:linear-gradient(90deg,#b76693,#f6c875);box-shadow:none}
+:is(#shScreen,#khScreen,#clScreen) :is(.sh-start,.kh-start,.cl-primary){background:linear-gradient(180deg,#e5ffc0,#badf7c);border:1px solid #e7ffc8;border-radius:8px;box-shadow:0 3px #192311;color:#192015;letter-spacing:.06em;min-height:46px;font-size:17px}
+:is(#shScreen,#khScreen,#clScreen) :is(.sh-secondary,.kh-secondary,.cl-secondary,.new-net-btn){background:#251b2d;border:1px solid #74546d;color:#ebdeed;border-radius:7px;min-height:42px;font:13px var(--display);letter-spacing:.06em}
+:is(#shScreen,#khScreen,#clScreen) button:disabled{opacity:.42;filter:none}
+:is(#shScreen,#khScreen,#clScreen) :is(.sh-overlay,.kh-overlay,.cl-overlay){background:#080713bf;backdrop-filter:blur(3px);padding:16px;overflow:auto}
+:is(#shScreen,#khScreen,#clScreen) :is(.sh-overlay-card,.kh-overlay-card,.cl-overlay-card){background:linear-gradient(145deg,#2b1c30,#100d1b);border:1px solid #96708a;border-radius:13px;box-shadow:0 18px 50px #0008;padding:25px 22px;max-height:100%;overflow:auto}
+:is(#shScreen,#khScreen,#clScreen) :is(.sh-overlay h2,.kh-overlay h2,.cl-overlay h2){color:var(--ma-ivory);font:clamp(25px,4vw,40px)/1.05 var(--midway-display,var(--display));letter-spacing:.015em;text-shadow:none}
+:is(#shScreen,#khScreen,#clScreen) :is(.sh-kicker,.kh-kicker,.cl-kicker){color:var(--ma-amber);font-size:10px;letter-spacing:.15em;line-height:1.5}
+:is(#shScreen,#khScreen,#clScreen) :is(.sh-overlay p,.kh-overlay p,.cl-overlay p){color:#cdbed4;font-size:13px;line-height:1.55}
+:is(#shScreen,#khScreen,#clScreen) :is(.sh-side-card,.kh-side-card,.cl-info){background:#14101d;border:1px solid #48344c;border-radius:12px;box-shadow:inset 0 1px #c3a0b60d}
+:is(#shScreen,#khScreen,#clScreen) :is(.sh-side-card h3,.kh-side-card h3,.cl-info h3){color:var(--ma-ivory);letter-spacing:.1em;font-size:16px}
+:is(#shScreen,#khScreen,#clScreen) :is(.sh-side-card p,.kh-side-card p,.cl-info p){color:#bfaecb;font-size:12px;line-height:1.7}
+:is(#shScreen,#khScreen) :is(.sh-tip,.kh-tip){border-top-color:#45304c}
+:is(#shScreen,#khScreen,#clScreen) :is(.sh-results,.kh-results,.cl-result-stats){background:#100d1a;border:1px solid #48344d;border-radius:8px;padding:10px}
+:is(#shFinalScore,#khFinalScore,#clFinalScore){color:var(--ma-lime);font-family:var(--display);text-shadow:none}
+#clScreen .cl-machine{border-width:2px}
+#clScreen .cl-marquee{background:linear-gradient(90deg,#362136,#1b1628,#362136);border-bottom:1px solid #8d6757;color:#f7d6a2;font:13px var(--display);letter-spacing:.13em;padding:12px}
+#clScreen .cl-deck{background:linear-gradient(150deg,#281c2f,#171120);border-top:1px solid #78556f;padding:13px 15px 16px}
+#clScreen .cl-arrow{background:#3c2842;border:1px solid #9d708b;color:#ffdfb2;border-radius:8px;min-height:46px}
+#clScreen .cl-grip{height:22px;border:1px solid #8c6985;background:#0a0c17;box-shadow:inset 0 2px 6px #0009;border-radius:6px;overflow:hidden}
+#clGripZone{background:#698e3d}#clGripPerfect{background:#d8f6ac}#clGripNeedle{background:#fff8e6;box-shadow:0 0 0 1px #101015}
+#clFocusLabel{color:#f2c97f;letter-spacing:.1em}#clTarget{color:#f0e5f1}
+#clScreen .cl-field{background:#0c0b15;color:#eee4ef;border:1px solid #6a4f70;border-radius:6px;min-height:42px}
+#clScreen .cl-prize{background:#191322;border:1px solid #47354f;border-radius:8px}#clScreen .cl-prize.owned{border-color:#8caa5f;background:#202526}
+:is(#gcScreen,#pinballScreen,#ahScreen,#shScreen,#khScreen,#clScreen) :is(button,canvas,select,input):focus-visible{outline:3px solid var(--ma-amber);outline-offset:3px}
+
+@media(max-width:880px){
+  :is(#gcScreen,#pinballScreen,#ahScreen) .arena{padding:13px;gap:14px}
+  :is(#gcScreen,#pinballScreen,#ahScreen) .game-logo{margin:3px 0 10px}
+  :is(#gcScreen,#pinballScreen) .game-logo img{height:48px!important}
+  #ahScreen .game-logo .spray{font-size:28px!important;color:#eee3ef;text-shadow:none}
+  :is(#gcMid,#pbMid,#ahMid)>.ctl-row{width:100%;margin:13px 0 3px;gap:8px}
+  #gcCanvasWrap{width:min(100%,calc((100svh - 232px)*470/760))}
+  #pbCanvasWrap{width:min(100%,calc((100svh - 325px)*520/860))}
+  #ahCanvasWrap{width:min(100%,calc((100svh - 210px)*470/880))}
+  #pbSideL{display:grid!important;grid-template-columns:1.3fr .75fr .75fr 1fr;gap:6px!important;order:-1!important}
+  #pbSideL:has(#pbP2Card:not([hidden])){grid-template-columns:1fr 1fr .65fr .65fr 1fr}
+  #pbSideL .pb-mini{display:contents}
+  #pbToyR,#pbToyL{display:none!important}
+  #pbSideL .pb-score-card{padding:7px 3px}
+  #pbSideL .psc-lbl{font-size:8px;letter-spacing:.04em}
+  #pbSideL .psc-val{font-size:22px}
+  #pbSideL .psc-sub{font-size:18px;line-height:1.5}
+  #pbSideR{width:100%}
+  :is(#gcScreen,#ahScreen) .arena>aside{width:100%;gap:8px!important}
+  :is(#gcScreen,#pinballScreen,#ahScreen) .ctl-row .img-btn.icon{min-width:42px;min-height:42px}
+}
+@media(max-width:740px){
+  :is(#shScreen,#khScreen,#clScreen) :is(.sh-heading,.kh-heading,.cl-heading){padding:0 2px 10px;margin-bottom:12px}
+  :is(#shScreen,#khScreen,#clScreen) :is(.sh-brand,.kh-brand,.cl-brand){font-size:34px}
+  :is(#shScreen,#khScreen) :is(.sh-edition,.kh-edition){max-width:145px;font-size:9px}
+  :is(#shScreen,#khScreen) :is(.sh-cabinet,.kh-cabinet){width:min(100%,480px,calc((100svh - 262px)*480/500));margin-inline:auto}
+  #clScreen .cl-machine{width:min(100%,480px,calc((100svh - 333px)*480/490));margin-inline:auto;min-width:260px}
+  :is(#shScreen,#khScreen,#clScreen) :is(.sh-hud,.kh-hud,.cl-hud){padding:9px 10px;gap:5px}
+  :is(#shScreen,#khScreen,#clScreen) :is(.sh-hud,.kh-hud,.cl-hud) small{font-size:9px;letter-spacing:.08em}
+  :is(#shScreen,#khScreen,#clScreen) :is(.sh-hud,.kh-hud,.cl-hud) strong{font-size:23px}
+  :is(#shScreen,#khScreen) :is(.sh-footer,.kh-footer){padding:9px 10px}
+  :is(#shScreen,#khScreen,#clScreen) :is(.sh-overlay,.kh-overlay,.cl-overlay){padding:10px}
+  :is(#shScreen,#khScreen,#clScreen) :is(.sh-overlay-card,.kh-overlay-card,.cl-overlay-card){padding:16px 13px;margin:auto}
+  :is(#shScreen,#khScreen,#clScreen) :is(.sh-overlay h2,.kh-overlay h2,.cl-overlay h2){font-size:28px}
+  :is(#shScreen,#khScreen,#clScreen) :is(.sh-overlay p,.kh-overlay p,.cl-overlay p){font-size:12px}
+  :is(#shScreen,#khScreen,#clScreen) .ctl-row{gap:8px;margin:12px 0}
+  #clScreen .cl-deck{padding:9px 10px 12px}#clScreen .cl-marquee{font-size:10px;padding:9px 4px}
+  #clScreen .cl-controls{grid-template-columns:44px 1fr 44px;gap:7px}
+  #clScreen .cl-controls .cl-primary{font-size:16px;min-height:46px}
+}
+@media(max-height:500px) and (min-width:600px){
+  /* A landscape cabinet puts instruments beside the canvas, never over it. */
+  :is(#gcScreen,#pinballScreen,#ahScreen) .game-logo,
+  :is(#shScreen,#khScreen,#clScreen) :is(.sh-heading,.kh-heading,.cl-heading){display:none}
+  :is(#gcScreen,#pinballScreen,#ahScreen) .arena{padding:10px;gap:12px}
+  :is(#gcMid,#pbMid,#ahMid){flex-direction:row;justify-content:center;align-items:center;gap:20px}
+  :is(#gcMid,#pbMid,#ahMid)>.ctl-row{width:190px;flex:0 0 190px;margin:0;flex-direction:column;gap:12px}
+  #gcCanvasWrap{width:calc((100svh - 62px)*470/760);flex:none}
+  #pbCanvasWrap{width:calc((100svh - 62px)*520/860);flex:none}
+  #ahCanvasWrap{width:calc((100svh - 62px)*470/880);flex:none}
+  #gcTouch{grid-template-columns:1fr 1fr;gap:10px}#gcTouch .flip-btn{min-height:48px}
+  #pbMid>.ctl-row{width:184px;flex-basis:184px;gap:9px}
+  #pbMid>.ctl-row>.flip-btn{width:100%}#pbPlayersSeg{flex-wrap:wrap}
+  #pinballScreen .arena{grid-template-columns:120px minmax(0,1fr)}
+  #pbSideL{grid-template-columns:1fr!important;align-self:center;order:0!important}
+  #pbMid{grid-column:2;grid-row:1;gap:12px}#pbSideR{grid-column:1/-1}
+  :is(#shScreen,#khScreen,#clScreen) :is(.sh-layout,.kh-layout,.cl-layout){display:block}
+  :is(#shScreen,#khScreen) :is(.sh-cabinet,.kh-cabinet){width:100%;display:grid;grid-template-columns:minmax(0,1fr) 200px;grid-template-rows:110px minmax(0,1fr);gap:0}
+  :is(#shScreen,#khScreen) :is(.sh-board,.kh-board){grid-column:1;grid-row:1/3;align-self:center;justify-self:center;height:calc(100svh - 100px);width:auto;aspect-ratio:480/500}
+  :is(#shScreen,#khScreen) :is(.sh-hud,.kh-hud){grid-column:2;grid-row:1;grid-template-columns:1fr 1fr;border-bottom:0;border-left:1px solid #61415b}
+  :is(#shScreen,#khScreen) :is(.sh-footer,.kh-footer){grid-column:2;grid-row:2;align-content:center;border-top:0;border-left:1px solid #61415b}
+  :is(#shScreen,#khScreen) :is(.sh-ammo-row,.kh-ammo-row){flex-wrap:wrap;justify-content:center}
+  :is(#shScreen,#khScreen) :is(.sh-side,.kh-side){margin:22px auto 0;max-width:100%;display:grid;grid-template-columns:1fr 1fr}
+  #clScreen .cl-machine{width:100%;max-width:none;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 230px;grid-template-rows:30px 58px minmax(0,1fr)}
+  #clScreen .cl-marquee{grid-column:2;grid-row:1;padding:8px 3px;font-size:10px}
+  #clScreen .cl-hud{grid-column:2;grid-row:2;padding:7px}
+  #clScreen .cl-hud strong{font-size:22px}
+  #clScreen .cl-board{grid-column:1;grid-row:1/4;align-self:center;justify-self:center;height:calc(100svh - 100px);width:auto;aspect-ratio:480/490}
+  #clScreen .cl-deck{grid-column:2;grid-row:3;align-content:center;border-top:0;padding:10px}
+  #clScreen .cl-side{max-width:100%;display:grid;grid-template-columns:1fr 1fr;margin-top:22px}
+  :is(#shScreen,#khScreen,#clScreen) .ctl-row{margin:9px 0;gap:8px}
+}
+@media(max-height:650px) and (max-width:599px){
+  :is(#shScreen,#khScreen,#clScreen) :is(.sh-heading,.kh-heading,.cl-heading){padding-bottom:7px;margin-bottom:9px}
+  :is(#shScreen,#khScreen,#clScreen) :is(.sh-brand,.kh-brand,.cl-brand){font-size:26px}
+  :is(#shScreen,#khScreen,#clScreen) :is(.sh-edition,.kh-edition,.cl-heading p){display:none}
+  :is(#shScreen,#khScreen) :is(.sh-cabinet,.kh-cabinet){width:min(100%,calc((100svh - 305px)*480/500))}
+  #clScreen .cl-machine{width:min(100%,calc((100svh - 370px)*480/490));min-width:190px}
+  #clScreen .cl-hud{padding:6px 7px}#clScreen .cl-hud strong{font-size:20px}
+  #clScreen .cl-marquee{padding:7px 3px;font-size:9px;letter-spacing:.04em}
+  #clScreen .cl-deck{padding:7px 8px 10px}#clStatus{font-size:11px;line-height:1.3;margin:5px 0;min-height:15px}
+  #clFocusLabel{font-size:9px}#clTarget{font-size:11px;min-height:16px}
+  #clScreen .cl-grip{height:18px}#clScreen .cl-controls{gap:5px}
+  #clScreen .cl-controls .cl-primary{font-size:14px;padding:10px 3px;white-space:nowrap}
+  #clScreen .ctl-row{margin-top:7px}
+  #pinballScreen .game-logo img{height:32px!important}
+  #pinballScreen .arena{padding:9px;gap:8px}#pbCanvasWrap{width:min(100%,calc((100svh - 266px)*520/860))}
+  #pbSideL .pb-score-card{padding:4px 2px}#pbSideL .psc-val{font-size:19px}
+  #pinballScreen .ctl-row{gap:6px}#pinballScreen .flip-btn{font-size:13px;padding:12px 14px;min-height:44px}
+  #pinballScreen .ctl-row>.ctl{display:contents}#pbPlayersSeg button{font-size:11px;padding:10px 8px}
+  :is(#shScreen,#khScreen,#clScreen) .ctl-row{gap:5px}
+  :is(#shScreen,#khScreen,#clScreen) .ctl-row :is(.sh-secondary,.kh-secondary,.cl-secondary,.new-net-btn){font-size:11px;padding:8px}
+  :is(#shScreen,#khScreen,#clScreen,#pinballScreen) .ctl-row .lb-mini{min-width:32px;width:32px;min-height:32px;padding:0}
+  :is(#shScreen,#khScreen,#clScreen,#pinballScreen) .ctl-row .lb-mini img{width:28px;height:28px}
+}
+@media(prefers-reduced-motion:reduce){
+  :is(#gcScreen,#pinballScreen,#ahScreen,#shScreen,#khScreen,#clScreen) *{scroll-behavior:auto;transition:none;animation:none}
+}
+.ma-tool{min-height:40px;padding:9px 11px;border:1px solid #c4b979;border-radius:7px;background:#302b26;color:#f8e8b0;font:13px var(--display);letter-spacing:.035em;touch-action:none;user-select:none;white-space:nowrap;cursor:pointer}
+.ma-tool:disabled{opacity:.4;cursor:default}.ma-tool.ma-engaged{background:#4e632d;border-color:#d9ff96;color:#f2ffdb}
+.ma-gameplay-tip{font:12px/1.6 system-ui,sans-serif;color:#d1c3d6;padding:10px 0 0;border-top:1px solid #5c425e;margin-top:12px}
+#khScreen .kh-ammo-row{gap:5px}#khAmmo{gap:3px}#khAmmo i{width:10px}
+#khFocusBtn,#khReloadBtn{font-size:11px;padding:8px 5px;min-height:40px}
+@media(max-width:880px){#pinballScreen .ctl-row>.flip-btn,#pinballScreen .ctl-row>.ma-tool{flex:1 0 20%;padding:12px 4px;font-size:12px;min-width:0}}
+@media(max-height:500px) and (min-width:600px){#pbMid>.ctl-row{gap:6px}#pbMid>.ctl-row>.flip-btn,#pbMid>.ctl-row>.ma-tool{flex:none;width:100%;min-height:40px;padding:10px 4px}#khScreen .kh-ammo-row{gap:8px}#khAmmo{width:100%;justify-content:center}}

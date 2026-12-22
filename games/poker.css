@@ -53,3 +53,38 @@ body.poker-selected:has(#netPill:not([hidden])) .pk-house-mark{visibility:hidden
   body.poker-selected #netPill button{font-size:8px}
   body.poker-selected:has(#netPill:not([hidden])) #pkScreen{padding-top:calc(max(5px,env(safe-area-inset-top)) + 27px)}
 }
+
+/* Midway cabinet finish: scoped to the play screen. */
+#pkScreen { --pk-cream: #f6eddd; --pk-gold: #deb575; --pk-ink: #110b12; color: #f6eddd; }
+#pkScreen .pk-brand h1, #pkScreen .pk-brand h1 b, #pkScreen .pk-control-title h2, #pkScreen .pk-panel h2 { font-family: var(--midway-display, Impact, sans-serif); letter-spacing: .01em; text-shadow: none; color: #fff0db; }
+#pkScreen .pk-brand h1 b { color: #e6bc7c; }
+#pkScreen .pk-table { border-color: #351922; background: radial-gradient(ellipse at 50% 42%, #174338, #0d2825 72%, #061817); box-shadow: inset 0 0 0 2px #ba9560, inset 0 0 0 6px #152b26, inset 0 10px 24px #0009, 0 0 0 2px #725534, 0 0 0 6px #100a0d, 0 18px 30px #0008; }
+#pkScreen .pk-seat { background: #071612b0; border-color: #789a7d38; border-radius: 7px; }
+#pkScreen .pk-seat.active { background: #182c20; border-color: #f3d495; box-shadow: inset 3px 0 #f3d495, 0 4px 12px #0003; }
+#pkScreen .pk-seat-name { color: #eee9d8; }
+#pkScreen .pk-seat-info > strong, #pkScreen .pk-pot strong, #pkScreen .pk-raise-panel output { font-family: var(--midway-display, Impact, sans-serif); font-variant-numeric: tabular-nums; letter-spacing: .01em; color: #ffe9bb; }
+#pkScreen .pk-seat-action { color: #c6dbbb; }
+#pkScreen .pk-seat-avatar { background: #3b2330; color: #f3d3a0; border-color: #b38a61; }
+#pkScreen .pk-bet { background: #0b1b18; color: #f5e7c3; }
+#pkScreen .pk-street { color: #d1d7ba; }
+#pkScreen .pk-pot { background: #0a1c1780; border-color: #b4955f; border-radius: 3px; }
+#pkScreen .pk-card:not(.pk-back):not(.pk-slot) { background: linear-gradient(120deg, #fffdf6, #e9e0cb); border-color: #fff5dd; box-shadow: 0 2px 0 #9c8b6d, 0 6px 10px #0007; }
+#pkScreen .pk-card.pk-winning { border-color: #fff6d5; box-shadow: 0 0 0 2px #f0c46c, 0 0 16px #f0c46c55, 0 4px 8px #0008; }
+#pkScreen .pk-controls { background: #190e18; border-color: #75523e; border-radius: 7px; }
+#pkScreen .pk-control-title > span, #pkScreen .pk-eyebrow { color: #d7b783; }
+#pkScreen .pk-status p { color: #f1e2cf; }
+#pkScreen .pk-raise-panel { border-color: #72533d; }
+#pkScreen .pk-presets button { background: #2b1a28; border-color: #76543e; color: #ead9bd; }
+#pkScreen .pk-actions button { border-radius: 4px; box-shadow: 0 3px 0 #07070a; }
+#pkScreen .pk-fold { background: #251421; color: #f1b0c4; border-color: #8f4b67!important; }
+#pkScreen .pk-call { background: #c9e8aa; color: #1b2616; border-color: #ecffce!important; }
+#pkScreen .pk-raise { background: #e5bd7b; color: #211809; border-color: #ffdda2; }
+#pkScreen .pk-all-in { background: #61323e; color: #ffdfb0; border-color: #b5786e; }
+#pkScreen .pk-primary { background: #e5bd7b; color: #24190f; border-color: #ffe1a9; border-radius: 4px; box-shadow: 0 3px 0 #61462c; }
+#pkScreen .pk-secondary { background: #241821; color: #ecd8b5; border-color: #715448; border-radius: 4px; }
+#pkScreen .pk-overlay { background: #080b0bf0; }
+#pkScreen .pk-panel { background: #21121e; border-color: #a18053; border-radius: 6px; }
+#pkScreen .pk-controls > #pkResult { background: #190e18fa; }
+#pkScreen .pk-controls > #pkResult .pk-panel { background: transparent; }
+#pkScreen .pk-house-rules { border-color: #72533d; }
+#pkScreen .pk-house-rules p, #pkScreen .pk-raise-help { color: #bfb0bb; }
